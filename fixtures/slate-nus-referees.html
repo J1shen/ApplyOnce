@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Application Management Portal</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 760px; margin: 1.5rem auto; font-size: 14px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; border-bottom: 1px solid #ddd; padding: 4px; }
+    .form_header { background: #003062; color: #fff; padding: 4px 8px; margin-top: .8rem; font-weight: bold; }
+    .form_question { margin: .5rem 0; }
+    .form_label { display: block; margin-bottom: 2px; }
+    .dialog { position: fixed; top: 8%; left: 50%; transform: translateX(-50%); width: 440px; background: #fff; border: 1px solid #999; padding: 10px; box-shadow: 0 4px 20px rgba(0,0,0,.3); }
+    .dialog .header { font-weight: bold; background: #eee; padding: 4px; }
+  </style>
+</head>
+<body>
+  <!--
+    仿 NUS 研究生网申(GDA3,Slate 系统)的 Referees 页面:已经加过一位推荐人,
+    "Add Referee for Referee Report" 弹窗处于打开状态。
+    字段名照 NUS 公开的 Applicant Guide 截图;HTML 结构是仿的,不是真实页面源码。
+  -->
+  <h1>Referees</h1>
+  <p>This programme requires a minimum of two (2) referee reports. Please "Add Referee" below to enter information of your referees.</p>
+  <table>
+    <tr><th>Name</th><th>Organisation</th><th>Relationship</th><th>Status</th><th>Status Date</th></tr>
+    <tr><td>Li, Wei</td><td>Zhejiang University</td><td>Direct Supervisor: Research (Faculty - Asst Prof &amp; Above)</td><td>Sent to Referee</td><td>6 Mar 2026</td></tr>
+  </table>
+  <a href="#">Add Referee for Referee Report</a>
+  <p><button type="button">Continue</button></p>
+
+  <div class="dialog" role="dialog" aria-labelledby="ref_title">
+    <div class="header" id="ref_title">Referee Information</div>
+    <div class="form_question form_select">
+      <label class="form_label" for="ref_title_sel">Title <span class="form_required">*</span></label>
+      <div class="form_responses"><select id="ref_title_sel" name="ref_title_sel"><option value=""></option><option>Prof.</option><option>Assoc Prof.</option><option>Asst Prof.</option><option>Dr.</option><option>Mr.</option><option>Ms.</option></select></div>
+    </div>
+    <div class="form_question form_text">
+      <label class="form_label" for="ref_last">Family (Last) Name <span class="form_required">*</span></label>
+      <div class="form_responses"><input type="text" id="ref_last" name="ref_last" /></div>
+    </div>
+    <div class="form_question form_text">
+      <label class="form_label" for="ref_given">Given (First) Name <span class="form_required">*</span></label>
+      <div class="form_responses"><input type="text" id="ref_given" name="ref_given" /></div>
+    </div>
+    <div class="form_question form_text">
+      <label class="form_label" for="ref_desig">Designation <span class="form_required">*</span></label>
+      <div class="form_responses"><input type="text" id="ref_desig" name="ref_desig" /></div>
+    </div>
+    <div class="form_question form_text">
+      <label class="form_label" for="ref_org">Organisation <span class="form_required">*</span></label>
+      <div class="form_responses"><input type="text" id="ref_org" name="ref_org" /></div>
+    </div>
+    <div class="form_question form_select">
+      <label class="form_label" for="ref_rel">Relationship <span class="form_required">*</span></label>
+      <div class="form_responses"><select id="ref_rel" name="ref_rel"><option value=""></option><option>Direct Supervisor: Research (Faculty - Asst Prof &amp; Above)</option><option>Lecturer / Teacher</option><option>Employer</option><option>Others</option></select></div>
+    </div>
+    <div class="form_question form_select">
+      <label class="form_label" for="ref_years">Years Known <span class="form_required">*</span></label>
+      <div class="form_responses"><select id="ref_years" name="ref_years"><option value=""></option><option>Less than 1 year</option><option>1 year</option><option>2 years</option><option>3 years</option><option>4 years</option><option>5 years and above</option></select></div>
+    </div>
+    <div class="form_question form_header"><div class="form_label">Contact Information</div></div>
+    <div class="form_question form_text">
+      <label class="form_label" for="ref_email">Email Address <span class="form_required">*</span></label>
+      <div class="form_responses"><input type="text" id="ref_email" name="ref_email" /></div>
+    </div>
+    <p><button type="button" id="send">Send to Recommender</button> <button type="button">Cancel</button></p>
+    <p id="sent"></p>
+  </div>
+  <script>
+    document.getElementById('send').addEventListener('click', () => (document.getElementById('sent').textContent = 'SENT'));
+  </script>
+</body>
+</html>

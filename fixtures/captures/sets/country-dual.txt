@@ -1,0 +1,5 @@
+@from country-nationality
+@rename China / Hong Kong S.A.R. => Hong Kong S.A.R.
+@rename China / Macau S.A.R. => Macau S.A.R.
+@rename China / Taiwan => Taiwan
+@sort

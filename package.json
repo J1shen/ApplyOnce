@@ -1,0 +1,40 @@
+{
+  "name": "applyonce",
+  "description": "留学网申自动填表助手:一份档案,多所学校网申一键预填",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "zip": "wxt zip",
+    "compile": "tsc --noEmit",
+    "postinstall": "wxt prepare",
+    "test": "vitest run",
+    "test:e2e": "wxt build && playwright test",
+    "fixtures": "node scripts/serve-fixtures.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.14.0",
+    "fflate": "0.8.2",
+    "pdfjs-dist": "6.4.299",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/chrome": "0.3.9",
+    "@types/jsdom": "30.0.0",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@wxt-dev/module-react": "1.2.2",
+    "jsdom": "31.0.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2",
+    "wxt": "0.21.5"
+  }
+}

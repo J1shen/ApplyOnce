@@ -1,0 +1,69 @@
+<!doctype html>
+<!--
+  NUS GDA3(Slate)Referees 页,点 "Add Referee for Referee Report" 打开的弹窗是真实结构(2026-11-30 取)。
+  外面页面的表头是真实的;表里 "Li, Wei" 这一行是为了测试"跳过已添加的推荐人"补的,真实页面上已添加条目的写法没见过。
+  注意:弹窗的主按钮是 "Send to Recommender",点了会直接给推荐人发邮件。插件永远不点。
+-->
+<html><head><meta charset="utf-8"><title>Referees</title></head>
+<body>
+<form action="frm?r0"><h1>Referees</h1><div class="form_container"><div class="form_pages"><div class="form_page form_page_1">
+<div class="form_question form_p form_layout_stacked" data-type="p"><div class="form_label">This programme requires a minimum of two (2) referee reports. Please "Add Referee" below to enter information of your referees. Your referees will receive an email with instructions on completing the Referee Report form and/or uploading the reference letter. <span>*</span></div></div>
+<div class="form_question form_plugin:widget form_layout_stacked" data-type="plugin:widget" data-export="standard_referee"><div class="form_responses"><table class="table sortable"><thead><tr class="column"><th class="sortable_header">Name</th><th class="sortable_header">Organisation</th><th class="sortable_header">Relationship</th><th class="sortable_header">Status</th><th class="sortable_header">Status Date</th></tr><tr class="row_hover"><td colspan="5"><a class="widget_add" href="//">Add Referee for Referee Report</a></td></tr></thead><tbody id="referee-list"><tr><td>Li, Wei</td><td>Zhejiang University</td><td>Direct Supervisor: Research (Faculty - Asst Prof &amp; Above)</td><td>Sent</td><td>30 Nov 2026</td></tr></tbody></table></div></div>
+</div></div></div><div class="action"><button class="default" type="button">Continue</button></div></form>
+
+<div class="dialog_host ui-draggable">
+<div class="dialog dialog_closeable" role="dialog" aria-hidden="false" aria-label="Referee Information"><form action="frm?cmd=widget&amp;form=r0&amp;field=r1&amp;scope=app_hosted_page"><div class="header ui-draggable-handle dialog_closeable">Referee Information<div class="dialog_close" aria-label="Close" role="button" aria-pressed="false" title="Close"></div></div><div class="content"><div id="form_contents"><div class="form_container"><div class="form_pages"><div class="form_page form_page_1">
+<div class="form_question form_text hidden form_layout_table" data-type="text" data-export="sys:app:reference:type" data-invisible="1"><label for="form_r2" class="form_label">HIDDEN: Type = S</label><div class="form_responses"><input type="text" id="form_r2" name="form_r2" value="" data-formula="'S'"></div></div>
+<div class="form_question form_select form_layout_table" data-type="select" data-export="sys:app:reference:prefix" data-required="1"><label for="form_r3" class="form_label">Title</label><div class="form_responses"><select id="form_r3" name="form_r3" required="required" data-ao-opts="title"></select></div></div>
+<div class="form_question form_text form_layout_table" data-type="text" data-export="sys:app:reference:last" data-required="1"><label for="form_r4" class="form_label">Family (Last)<br>
+Name</label><div class="form_responses"><input type="text" class="expanded" id="form_r4" name="form_r4" value="" required="required"></div></div>
+<div class="form_question form_text form_layout_table" data-type="text" data-export="sys:app:reference:first" data-required="1"><label for="form_r5" class="form_label">Given (First)<br>
+Name</label><div class="form_responses"><input type="text" class="expanded" id="form_r5" name="form_r5" value="" required="required"></div></div>
+<div class="form_question form_text form_layout_table" data-type="text" data-export="sys:app:reference:title" data-required="1"><label for="form_r6" class="form_label">Designation</label><div class="form_responses"><input type="text" class="expanded" id="form_r6" name="form_r6" value="" required="required"></div></div>
+<div class="form_question form_text form_layout_table" data-type="text" data-export="sys:app:reference:company" data-required="1"><label for="form_r7" class="form_label">Organisation</label><div class="form_responses"><input type="text" class="expanded" id="form_r7" name="form_r7" value="" required="required"></div></div>
+<div class="form_question form_p form_layout_table" data-type="p"><div class="form_label"><br>
+What is your relationship with this Referee?</div></div>
+<div class="form_question form_select form_layout_table" data-type="select" data-export="sys:app:reference:field:ref_relationship" data-required="1"><label for="form_r9" class="form_label">Relationship</label><div class="form_responses"><select id="form_r9" name="form_r9" required="required" data-handler-change="1" data-ao-opts="relationship"></select></div></div>
+<div class="form_question form_text form_layout_table hidden" data-type="text" data-export="sys:app:reference:field:ref_relationship_other" data-required="1" data-hidden-by-condition="1" aria-hidden="true"><label for="form_r10" class="form_label">Other</label><div class="form_responses"><input type="text" class="expanded" id="form_r10" name="form_r10" value="" placeholder="Please specify relationship" required="required" disabled=""></div></div>
+<div class="form_question form_p form_layout_table" data-type="p"><div class="form_label"><br>
+How long have you known this Referee?</div></div>
+<div class="form_question form_select form_layout_table" data-type="select" data-export="sys:app:reference:field:ref_years_known" data-required="1"><label for="form_r12" class="form_label">Years Known</label><div class="form_responses"><select id="form_r12" name="form_r12" required="required" data-ao-opts="years"></select></div></div>
+<div class="form_question form_header form_layout_table" data-type="header"><div class="form_label">Contact Information</div></div>
+<div class="form_question form_text form_layout_table" data-type="text" data-export="sys:app:reference:email" data-datatype="email" data-mask="email" data-required="1"><label for="form_r14" class="form_label">Email Address</label><div class="form_responses"><input type="email" class="expanded" id="form_r14" name="form_r14" value="" required="required"></div></div>
+<div class="form_question form_text form_layout_table" data-type="text" data-export="sys:app:reference:phone" data-datatype="tel" data-required="1"><label for="form_r15" class="form_label">Contact Number</label><div class="form_responses"><input type="tel" id="form_r15" name="form_r15" value="" placeholder="+Country Code-Area Code-Contact Number" required="required"></div></div>
+</div></div></div></div></div><div class="action"><div id="form_action_div"><button class="default online_only" type="button" id="send" aria-hidden="false">Send to Recommender</button><button class="default offline_only hidden" type="button" aria-hidden="true" disabled="">Save</button></div><div id="import_action_div" class="hidden"><button class="default" type="button">Import Recommendation</button></div><button type="button">Cancel</button></div></form></div>
+</div>
+
+<template data-ao-set="title">
+Prof.
+Assoc. Prof.
+Asst. Prof.
+Dr.
+Mdm.
+Miss
+Mr.
+Mrs.
+Ms.</template>
+<template data-ao-set="relationship">
+Direct Supervisor: Research (Faculty - Asst Prof &amp; Above)	#
+Direct Supervisor: Research (Non-faculty)	#
+Direct Supervisor: Non-research  (Faculty - Asst Prof &amp; Above)	#
+Direct Supervisor: Non-research (Non-faculty)	#
+Co-supervisor (Faculty - Asst Prof &amp; Above)	#
+Co-supervisor (Non-faculty)	#
+Course Lecturer / Tutor	#
+Collaborator	#
+Mentor: Research	#
+Mentor: Academic	#
+Post-Doctoral Fellow	#
+Friend / Colleague	#
+Other	#</template>
+<template data-ao-set="years">
+&lt; 1 year	#
+1 year	#
+2 years	#
+3 years	#
+4 years	#
+5 years	#
+&gt; 5 years	#</template>
+</body></html>

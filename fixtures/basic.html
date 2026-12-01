@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Example University Graduate Application</title>
+  <style>
+    body { font-family: sans-serif; max-width: 720px; margin: 2rem auto; }
+    label { display: block; margin-top: .6rem; }
+    .hidden-block { display: none; }
+  </style>
+</head>
+<body>
+  <!-- 标准写法:label[for]、autocomplete、fieldset。用来测试规则匹配的基本盘。 -->
+  <h1>Example University Graduate School Application</h1>
+  <form id="app" onsubmit="event.preventDefault(); document.getElementById('submitted').textContent = 'SUBMITTED';">
+    <h2>Personal Information</h2>
+    <label for="fn">First Name *</label><input id="fn" name="first_name" autocomplete="given-name" required />
+    <label for="mn">Middle Name</label><input id="mn" name="middle_name" />
+    <label for="ln">Last Name *</label><input id="ln" name="last_name" required />
+    <label for="email">Email Address</label><input id="email" type="email" name="email" />
+    <label for="phone">Phone Number</label><input id="phone" type="tel" name="phone" />
+    <label for="dob">Date of Birth</label><input id="dob" type="date" name="dob" />
+    <fieldset>
+      <legend>Gender</legend>
+      <label><input type="radio" name="gender" value="M" /> Male</label>
+      <label><input type="radio" name="gender" value="F" /> Female</label>
+      <label><input type="radio" name="gender" value="X" /> Non-binary</label>
+    </fieldset>
+    <label for="cit">Country of Citizenship</label>
+    <select id="cit" name="citizenship">
+      <option value="">-- Select --</option>
+      <option value="CA">Canada</option>
+      <option value="CN">China</option>
+      <option value="IN">India</option>
+      <option value="US">United States</option>
+    </select>
+    <label for="passport">Passport Number</label><input id="passport" name="passport_no" />
+
+    <h2>Mailing Address</h2>
+    <label for="a1">Street Address</label><input id="a1" name="addr1" />
+    <label for="city">City</label><input id="city" name="city" />
+    <label for="state">State / Province</label><input id="state" name="state" />
+    <label for="zip">Postal Code</label><input id="zip" name="zip" />
+    <label for="country">Country</label><input id="country" name="country" />
+
+    <h2>Academic History</h2>
+    <fieldset>
+      <legend>Institution 1</legend>
+      <label for="i1">Institution Name</label><input id="i1" name="inst1" />
+      <label for="d1">Degree</label>
+      <select id="d1" name="deg1">
+        <option value="">Select</option>
+        <option value="BA">Bachelor's degree</option>
+        <option value="MA">Master's degree</option>
+        <option value="PHD">Doctorate</option>
+      </select>
+      <label for="m1">Major</label><input id="m1" name="major1" />
+      <label for="g1">GPA</label><input id="g1" name="gpa1" />
+      <label for="s1">Start Date (MM/YYYY)</label><input id="s1" name="start1" />
+      <label for="e1">End Date (MM/YYYY)</label><input id="e1" name="end1" />
+    </fieldset>
+    <fieldset>
+      <legend>Institution 2</legend>
+      <label for="i2">Institution Name</label><input id="i2" name="inst2" />
+      <label for="m2">Major</label><input id="m2" name="major2" />
+    </fieldset>
+
+    <h2>TOEFL</h2>
+    <label for="tt">Total Score</label><input id="tt" name="toefl_total" />
+    <label for="tr">Reading</label><input id="tr" name="toefl_reading" />
+    <label for="td">Test Date</label><input id="td" type="date" name="toefl_date" />
+
+    <h2>GRE General Test</h2>
+    <label for="gv">Verbal Reasoning</label><input id="gv" name="gre_v" />
+    <label for="gq">Quantitative Reasoning</label><input id="gq" name="gre_q" />
+    <label for="gp">Verbal Percentile</label><input id="gp" name="gre_vp" />
+
+    <h2>Recommender 1</h2>
+    <label for="r1f">First Name</label><input id="r1f" name="rec1_first" />
+    <label for="r1l">Last Name</label><input id="r1l" name="rec1_last" />
+    <label for="r1e">Email</label><input id="r1e" type="email" name="rec1_email" />
+
+    <h2>Statement of Purpose</h2>
+    <label for="sop">Describe your research interests</label><textarea id="sop" name="sop" maxlength="4000"></textarea>
+
+    <div class="hidden-block"><label for="hid">Hidden field</label><input id="hid" name="hidden_field" /></div>
+
+    <label><input type="checkbox" id="certify" name="certify" /> I certify that the information above is accurate.</label>
+
+    <p><button type="submit">Submit Application</button></p>
+    <p id="submitted"></p>
+  </form>
+
+  <!-- 模拟前端框架:只在收到 input/change 事件后才更新自己的状态 -->
+  <pre id="state"></pre>
+  <script>
+    const state = {};
+    const render = () => (document.getElementById('state').textContent = JSON.stringify(state));
+    document.getElementById('app').addEventListener('input', (e) => { state[e.target.name] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; render(); });
+    document.getElementById('app').addEventListener('change', (e) => { state[e.target.name] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; render(); });
+  </script>
+</body>
+</html>

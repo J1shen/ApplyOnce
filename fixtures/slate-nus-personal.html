@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Application Management Portal</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 760px; margin: 1.5rem auto; font-size: 14px; }
+    .form_header { background: #003062; color: #fff; padding: 4px 8px; margin-top: 1rem; font-weight: bold; }
+    .form_question { margin: .6rem 0; }
+    .form_label { display: block; margin-bottom: 2px; }
+    .form_p { color: #555; font-style: italic; }
+    fieldset { border: 0; padding: 0; margin: .6rem 0; }
+    .dialog { position: fixed; top: 10%; left: 50%; transform: translateX(-50%); width: 420px; background: #fff; border: 1px solid #999; padding: 10px; box-shadow: 0 4px 20px rgba(0,0,0,.3); }
+    .dialog .header { font-weight: bold; background: #eee; padding: 4px; }
+  </style>
+</head>
+<body>
+  <!--
+    仿 NUS 研究生网申(GDA3,Slate 系统)的 Personal Particulars 页面。
+    字段名、顺序、控件类型照 NUS 公开的 Applicant Guide 截图;
+    HTML 结构是按 Slate 常见写法(.form_question / .form_label / .form_responses)仿的,不是真实页面源码。
+  -->
+  <h1>Personal Information</h1>
+  <form id="form">
+    <div class="form_question form_header"><div class="form_label">Name</div></div>
+
+    <div class="form_question form_select">
+      <label class="form_label" for="form_sal">Salutation <span class="form_required">*</span></label>
+      <div class="form_responses"><select id="form_sal" name="form_sal"><option value=""></option><option>Mr</option><option>Ms</option><option>Mdm</option><option>Dr</option></select></div>
+    </div>
+    <div class="form_question form_p"><div>Please note: Please use ONLY English alphabets. Please enter a hyphen ( "-" ) under "Family / Last Name" if you have only one name.</div></div>
+    <div class="form_question form_text">
+      <label class="form_label" for="form_last">Family / Last Name <span class="form_required">*</span></label>
+      <div class="form_responses"><input type="text" id="form_last" name="form_last" /></div>
+    </div>
+    <div class="form_question form_text">
+      <label class="form_label" for="form_first">Legal / First Name <span class="form_required">*</span></label>
+      <div class="form_responses"><input type="text" id="form_first" name="form_first" /></div>
+    </div>
+    <div class="form_question form_select">
+      <label class="form_label" for="form_suffix">Suffix (if applicable)</label>
+      <div class="form_responses"><select id="form_suffix" name="form_suffix"><option value=""></option><option>Jr.</option><option>Sr.</option><option>II</option></select></div>
+    </div>
+    <div class="form_question form_text">
+      <label class="form_label" for="form_idname">Please state your name as per your national ID document, e.g. NRIC for Singaporeans and passport for Foreigners. Please capitalise your family name (if applicable). <span class="form_required">*</span></label>
+      <div class="form_responses"><input type="text" id="form_idname" name="form_idname" /></div>
+    </div>
+
+    <div class="form_question form_header"><div class="form_label">Biographical Information</div></div>
+    <div class="form_question form_birthdate">
+      <label class="form_label" for="form_dob_m">Date of Birth <span class="form_required">*</span></label>
+      <div class="form_responses">
+        <select id="form_dob_m" name="form_dob_m" aria-label="Month"><option value=""></option><option value="01">January</option><option value="02">February</option><option value="03">March</option><option value="04">April</option><option value="05">May</option><option value="06">June</option><option value="07">July</option><option value="08">August</option><option value="09">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select>
+        <select id="form_dob_d" name="form_dob_d" aria-label="Day"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option><option>31</option></select>
+        <select id="form_dob_y" name="form_dob_y" aria-label="Year"><option value=""></option><option>2005</option><option>2004</option><option>2003</option><option>2002</option><option>2001</option><option>2000</option><option>1999</option></select>
+      </div>
+    </div>
+    <div class="form_question form_radio">
+      <fieldset>
+        <legend class="form_label">Gender <span class="form_required">*</span></legend>
+        <div class="form_responses">
+          <div class="form_response"><input type="radio" id="form_g_1" name="form_g" value="F" /><label for="form_g_1">Female</label></div>
+          <div class="form_response"><input type="radio" id="form_g_2" name="form_g" value="M" /><label for="form_g_2">Male</label></div>
+          <div class="form_response"><input type="radio" id="form_g_3" name="form_g" value="O" /><label for="form_g_3">Others</label></div>
+        </div>
+      </fieldset>
+    </div>
+    <div class="form_question form_select">
+      <label class="form_label" for="form_race">Race <span class="form_required">*</span></label>
+      <div class="form_responses"><select id="form_race" name="form_race"><option value=""></option><option>Chinese</option><option>Malay</option><option>Indian</option><option>Eurasian</option><option>Others</option></select></div>
+    </div>
+    <div class="form_question form_radio">
+      <fieldset>
+        <legend class="form_label">Are you an NUS alumnus? <span class="form_required">*</span></legend>
+        <div class="form_responses">
+          <div class="form_response"><input type="radio" id="form_al_1" name="form_al" value="Y" /><label for="form_al_1">Yes</label></div>
+          <div class="form_response"><input type="radio" id="form_al_2" name="form_al" value="N" /><label for="form_al_2">No</label></div>
+        </div>
+      </fieldset>
+    </div>
+    <div class="form_question form_text">
+      <label class="form_label" for="form_li">LinkedIn URL</label>
+      <div class="form_responses"><input type="text" id="form_li" name="form_li" /></div>
+    </div>
+    <div class="form_question form_text">
+      <label class="form_label" for="form_scopus">Scopus ID</label>
+      <div class="form_responses"><input type="text" id="form_scopus" name="form_scopus" /></div>
+    </div>
+
+    <div class="form_question form_header"><div class="form_label">Nationality Information</div></div>
+    <div class="form_question form_select">
+      <label class="form_label" for="form_cob">Country of Birth <span class="form_required">*</span></label>
+      <div class="form_responses"><select id="form_cob" name="form_cob"><option value=""></option><option value="CN">China, People's Republic of</option><option value="IN">India</option><option value="MY">Malaysia</option><option value="SG">Singapore</option></select></div>
+    </div>
+    <div class="form_question form_select">
+      <label class="form_label" for="form_res">Singapore Residency Status <span class="form_required">*</span></label>
+      <div class="form_responses"><select id="form_res" name="form_res"><option value=""></option><option>Singapore Citizen</option><option>Singapore Permanent Resident</option><option>Foreigner</option></select></div>
+    </div>
+    <div class="form_question form_text">
+      <label class="form_label" for="form_nric">NRIC <span class="form_required">*</span></label>
+      <div class="form_responses"><input type="text" id="form_nric" name="form_nric" /></div>
+    </div>
+
+    <div class="form_question form_header"><div class="form_label">Current Address</div></div>
+    <div class="form_question form_select">
+      <label class="form_label" for="form_ca_country">Country <span class="form_required">*</span></label>
+      <div class="form_responses"><select id="form_ca_country" name="form_ca_country"><option value="SG">Singapore</option><option value="CN">China</option><option value="MY">Malaysia</option></select></div>
+    </div>
+    <div class="form_question form_textarea">
+      <label class="form_label" for="form_ca_street">Street <span class="form_required">*</span></label>
+      <div class="form_responses"><textarea id="form_ca_street" name="form_ca_street" rows="2"></textarea></div>
+    </div>
+    <div class="form_question form_text">
+      <label class="form_label" for="form_ca_city">City <span class="form_required">*</span></label>
+      <div class="form_responses"><input type="text" id="form_ca_city" name="form_ca_city" /></div>
+    </div>
+    <div class="form_question form_select">
+      <label class="form_label" for="form_ca_region">Region <span class="form_required">*</span></label>
+      <div class="form_responses"><select id="form_ca_region" name="form_ca_region"><option value="">Select Region</option><option>Central</option><option>East</option><option>North</option><option>West</option></select></div>
+    </div>
+    <div class="form_question form_text">
+      <label class="form_label" for="form_ca_postal">Postal Code <span class="form_required">*</span></label>
+      <div class="form_responses"><input type="text" id="form_ca_postal" name="form_ca_postal" /></div>
+    </div>
+
+    <div class="form_question form_header"><div class="form_label">Contact Numbers</div></div>
+    <div class="form_question form_p"><div>Please enter your contact number(s) in this format: +Country Code-Area Code-Contact Number. E.g. +44-121-1234567 / +65-91000587 / +1-123-1234567</div></div>
+    <div class="form_question form_text">
+      <label class="form_label" for="form_mobile">Mobile Number <span class="form_required">*</span></label>
+      <div class="form_responses"><input type="text" id="form_mobile" name="form_mobile" /></div>
+    </div>
+    <div class="form_question form_text">
+      <label class="form_label" for="form_alt">Alternate Contact Number</label>
+      <div class="form_responses"><input type="text" id="form_alt" name="form_alt" /></div>
+    </div>
+    <div class="form_question form_select">
+      <label class="form_label" for="form_sms">May we contact you via Text? <span class="form_required">*</span></label>
+      <div class="form_responses"><select id="form_sms" name="form_sms"><option value=""></option><option>Yes</option><option>No</option></select></div>
+    </div>
+
+    <div class="form_question form_header"><div class="form_label">Next-of-Kin Information</div></div>
+    <table><tr><th>Name</th><th>Relationship</th></tr></table>
+    <a href="#" id="add_nok" onclick="document.getElementById('nok').hidden = false; return false;">Add Next-of-Kin</a>
+    <p><button type="button">Continue</button></p>
+  </form>
+
+  <!-- 点 "Add Next-of-Kin" 才出现的弹窗 -->
+  <div class="dialog" role="dialog" id="nok" aria-labelledby="nok_title" hidden>
+    <div class="header" id="nok_title">Next of Kin Information</div>
+    <div class="form_question form_text">
+      <label class="form_label" for="nok_last">Family (Last) Name <span class="form_required">*</span></label>
+      <div class="form_responses"><input type="text" id="nok_last" name="nok_last" /></div>
+    </div>
+    <div class="form_question form_text">
+      <label class="form_label" for="nok_given">Given Name <span class="form_required">*</span></label>
+      <div class="form_responses"><input type="text" id="nok_given" name="nok_given" /></div>
+    </div>
+    <div class="form_question form_select">
+      <label class="form_label" for="nok_rel">Relationship <span class="form_required">*</span></label>
+      <div class="form_responses"><select id="nok_rel" name="nok_rel"><option value=""></option><option>Father</option><option>Mother</option><option>Spouse</option><option>Sibling</option><option>Others</option></select></div>
+    </div>
+    <div class="form_question form_text">
+      <label class="form_label" for="nok_email">Email Address</label>
+      <div class="form_responses"><input type="text" id="nok_email" name="nok_email" /></div>
+    </div>
+    <div class="form_question form_p"><div>Please enter next-of-kin's phone number in this format: +Country Code-Area Code-Phone Number.</div></div>
+    <div class="form_question form_text">
+      <label class="form_label" for="nok_phone">Phone Number <span class="form_required">*</span></label>
+      <div class="form_responses"><input type="text" id="nok_phone" name="nok_phone" /></div>
+    </div>
+    <div class="form_question form_header"><div class="form_label">Address</div></div>
+    <div class="form_question form_text">
+      <label class="form_label" for="nok_city">City <span class="form_required">*</span></label>
+      <div class="form_responses"><input type="text" id="nok_city" name="nok_city" /></div>
+    </div>
+    <p><button type="button">Save</button> <button type="button" onclick="document.getElementById('nok').hidden = true">Cancel</button></p>
+  </div>
+
+  <script>
+    // 模拟 Slate 地址组件:选了国家之后,Region 的选项才换成该国的省份
+    const REGIONS = {
+      SG: ['Central', 'East', 'North', 'West'],
+      CN: ['Beijing', 'Guangdong', 'Jiangsu', 'Shanghai', 'Zhejiang'],
+      MY: ['Johor', 'Kuala Lumpur', 'Penang', 'Selangor'],
+    };
+    document.getElementById('form_ca_country').addEventListener('change', (e) => {
+      const region = document.getElementById('form_ca_region');
+      region.innerHTML = '<option value="">Select Region</option>' + (REGIONS[e.target.value] || []).map((r) => `<option>${r}</option>`).join('');
+    });
+  </script>
+</body>
+</html>

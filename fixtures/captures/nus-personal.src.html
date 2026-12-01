@@ -1,0 +1,206 @@
+<!doctype html>
+<!--
+  NUS GDA3(Slate)真实页面结构(2026-11 取):Personal Particulars 页 + "Add Next-of-Kin" 弹窗。
+  处理:去掉脚本、隐藏字段的值和所有填写过的值;内部编号换成短 ID;删掉 size / autocomplete="off" / 题目编号这类不影响识别的属性。
+  下拉选项见 <template data-ao-set> 和 sets/*.txt,由 scripts/expand-captures.mjs 展开成 fixtures/nus-real-personal.html。
+-->
+<html><head><meta charset="utf-8"><title>Personal Information</title></head>
+<body>
+<form action="frm?g0"><h1>Personal Information</h1><div><div class="form_container"><div class="form_pages">
+<div class="form_page form_page_1">
+<div class="form_question form_p form_layout_stacked" data-type="p"><div class="form_label"><em><span><strong>*</strong></span> denotes required field</em></div></div>
+<div class="form_question form_header form_layout_stacked" data-type="header"><div class="form_label">Name</div></div>
+<div class="form_question form_select form_layout_stacked" data-type="select" data-export="sys:prefix" data-required="1"><label for="form_g3" class="form_label">Salutation</label><div class="form_responses"><select id="form_g3" name="form_g3" required="required" data-ao-opts="salutation"></select></div></div>
+<div class="form_question form_p form_layout_stacked" data-type="p"><div class="form_label"><strong>Important Notes:</strong><ul class="instructions"><li> Use <strong>English alphabet characters only (A-Z)</strong>.&nbsp;Do not use numbers, symbols, or special characters (e.g., é, ö, ñ, ᴓ). </li><li> If you have only <u>one name</u>, enter a hyphen (“-”) in the “Family / Last Name” field. </li><li> Enter your full name exactly as shown on your <u>passport</u>. </li><li> Initials will not be accepted. </li><li> For international applicants, remove any commas from your <strong>full name</strong> and replace them with a space. </li><li> For names with diacritical marks (e.g. ᴓ,é,ö), it should be submitted as per the Machine Readable Zone (MRZ), given at the bottom of the passport bio-data page.&nbsp;For example, Nilsen Christine Tᴓnsberg would appear as “Nilsen Christine Toensberg” in the MRZ as shown:-<br> PVNORNILSEN&lt;&lt;CHRISTINE&lt;TOENSBERG&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt; </li></ul></div></div>
+<div class="form_question form_text form_layout_stacked" data-type="text" data-export="sys:last" data-mask="/^([a-zA-Z- ])*$/" data-required="1"><label for="form_g5" class="form_label">Family / Last Name</label><div class="form_responses"><input type="text" id="form_g5" name="form_g5" value="" required="required"></div></div>
+<div class="form_question form_text form_layout_stacked" data-type="text" data-export="sys:first" data-mask="/^([a-zA-Z ])*$/" data-required="1"><label for="form_g6" class="form_label">Legal / First Name</label><div class="form_responses"><input type="text" id="form_g6" name="form_g6" value="" required="required"></div></div>
+<div class="form_question form_select form_layout_stacked" data-type="select" data-export="sys:suffix"><label for="form_g7" class="form_label">Suffix (if applicable)</label><div class="form_responses"><select id="form_g7" name="form_g7" data-ao-opts="suffix"></select></div></div>
+<div class="form_question form_text form_layout_stacked" data-type="text" data-export="sys:field:natl_id_name" data-mask="/^([a-zA-Z '().@//-])*$/" data-required="1"><label for="form_g8" class="form_label">Please state your <strong>full&nbsp;</strong><strong>name </strong>as per your national ID document, e.g. NRIC for Singaporeans and Passport for Foreigners.</label><div class="form_responses"><input type="text" id="form_g8" name="form_g8" value="" maxlength="66" aria-describedby="form_g8_maxlength" class="maxlength_enabled" required="required"></div></div>
+<div class="form_question form_header form_layout_stacked" data-type="header"><div class="form_label">Biographical Information</div></div>
+<div class="form_question form_date form_layout_stacked" data-type="date" data-export="sys:birthdate" data-datatype="date" data-required="1"><fieldset><legend>Date of Birth</legend><div class="form_label">Date of Birth</div><div class="form_responses"><select aria-label="Month" id="form_g10_m" name="form_g10_m" required="required" data-ao-opts="month"></select><select aria-label="Day" id="form_g10_d" name="form_g10_d" required="required" data-ao-opts="day"></select><select aria-label="Year" id="form_g10_y" name="form_g10_y" required="required" data-ao-opts="year-dob"></select></div></fieldset></div>
+<div class="form_question form_radio form_layout_stacked" data-type="radio" data-export="sys:sex" data-required="1"><fieldset id="form_g11" aria-labelledby="form_label-form_g11"><div class="form_label" id="form_label-form_g11">Gender</div><div class="form_responses"><div class="form_response"><input id="form_g11_1" type="radio" data-text="Female" name="form_g11" value="F" required="required"><label for="form_g11_1">Female</label></div><div class="form_response"><input id="form_g11_2" type="radio" data-text="Male" name="form_g11" value="M" required="required"><label for="form_g11_2">Male</label></div><div class="form_response"><input id="form_g11_3" type="radio" data-text="Others" name="form_g11" value="U" required="required"><label for="form_g11_3">Others</label></div></div></fieldset></div>
+<div class="form_question form_select form_layout_stacked" data-type="select" data-export="sys:field:race" data-required="1"><label for="form_g12" class="form_label">Race</label><div class="form_responses"><select id="form_g12" name="form_g12" required="required" data-ao-opts="race"></select></div></div>
+<div class="form_question form_radio form_layout_stacked" data-type="radio" data-export="sys:field:nus_alumni" data-required="1"><fieldset id="form_g13" aria-labelledby="form_label-form_g13"><div class="form_label" id="form_label-form_g13">Are you an NUS alumnus?<br><em>If you are an NUS Alumnus, you obtained an undergraduate / postgraduate degree or graduate diploma <em>from NUS or one of its five predecessor institutions</em>. Please refer to <a href="https://www.nus.edu.sg/alumnet/FAQ">this link</a> for the detailed definition.</em></div><div class="form_responses"><div class="form_response"><input id="form_g13_1" type="radio" data-text="Yes" name="form_g13" value="1" required="required"><label for="form_g13_1">Yes</label></div><div class="form_response"><input id="form_g13_2" type="radio" data-text="No" name="form_g13" value="0" required="required"><label for="form_g13_2">No</label></div></div></fieldset></div>
+<div class="form_question form_text form_layout_stacked" data-type="text" data-export="sys:field:LinkedIn_URL" aria-hidden="false"><label for="form_g14" class="form_label">LinkedIN URL</label><div class="form_responses"><input type="text" id="form_g14" name="form_g14" value=""></div></div>
+<div class="form_question form_text form_layout_stacked" data-type="text" data-export="sys:field:SCOPUS_ID" aria-hidden="false"><label for="form_g15" class="form_label">Scopus ID</label><div class="form_responses"><input type="text" id="form_g15" name="form_g15" value=""></div></div>
+<div class="form_question form_header form_layout_stacked" data-type="header"><div class="form_label">Nationality Information</div></div>
+<div class="form_question form_select form_layout_stacked" data-type="select" data-export="sys:field:birthnation" data-required="1"><label for="form_g17" class="form_label">Country of Birth</label><div class="form_responses"><select id="form_g17" name="form_g17" required="required" data-ao-opts="country-birth"></select></div></div>
+<div class="form_question form_select form_layout_stacked" data-type="select" data-export="sys:field:residency" data-required="1"><label for="form_g18" class="form_label">Singapore Residency Status</label><div class="form_responses"><select id="form_g18" name="form_g18" required="required" data-handler-change="1" data-ao-opts="residency"></select></div></div>
+<div class="form_question form_text hidden form_layout_stacked" data-type="text" data-export="sys:citizenship1" data-invisible="1" data-hidden-by-condition="1"><label for="form_g19" class="form_label">HIDDEN: Citizenship 1 Singapore</label><div class="form_responses"><input type="text" id="form_g19" name="form_g19" value="" data-formula="'SN'" disabled=""></div></div>
+<div class="form_question form_text hidden form_layout_stacked" data-type="text" data-export="sys:resident" data-datatype="int" data-invisible="1" data-hidden-by-condition="1"><label for="form_g20" class="form_label">HIDDEN: Singapore Resident</label><div class="form_responses"><input type="text" id="form_g20" name="form_g20" value="" data-formula="'1'" disabled=""></div></div>
+<div class="form_question form_text hidden form_layout_stacked" data-type="text" data-export="sys:resident" data-datatype="int" data-invisible="1" data-hidden-by-condition="1"><label for="form_g21" class="form_label">HIDDEN: Non-Singapore Resident</label><div class="form_responses"><input type="text" id="form_g21" name="form_g21" value="" data-formula="'0'" disabled=""></div></div>
+<div class="form_question form_select form_layout_stacked hidden" id="q-nationality" data-type="select" data-export="sys:citizenship1" data-required="1" data-hidden-by-condition="1" aria-hidden="true"><label for="form_g22" class="form_label">Nationality</label><div class="form_responses"><select id="form_g22" name="form_g22" required="required" data-handler-change="1" disabled="" data-ao-opts="country-nationality"></select></div></div>
+<div class="form_question form_select form_layout_stacked hidden" id="q-dual" data-type="select" data-export="sys:citizenship2" data-hidden-by-condition="1" aria-hidden="true"><label for="form_g23" class="form_label">Dual Citizenship<br>
+(Skip if not applicable)</label><div class="form_responses"><select id="form_g23" name="form_g23" disabled="" data-ao-opts="country-dual"></select></div></div>
+<div class="form_question form_text form_layout_stacked" data-type="text" data-export="sys:field:passport" data-mask="/^[a-zA-Z0-9]{0,15}$/" aria-hidden="false"><label for="form_g24" class="form_label">Passport Number</label><div class="form_responses"><input type="text" id="form_g24" name="form_g24" value="" maxlength="15" aria-describedby="form_g24_maxlength" class="maxlength_enabled"></div></div>
+<div class="form_question form_text form_layout_stacked hidden" data-type="text" data-export="sys:field:passport" data-required="1" data-hidden-by-condition="1" aria-hidden="true"><label for="form_g25" class="form_label">Passport Number&nbsp;<br><em>Please provide the last 4 characters of Passport Number</em></label><div class="form_responses"><input type="text" id="form_g25" name="form_g25" value="" required="required" disabled=""></div></div>
+<div class="form_question form_select form_layout_stacked hidden" id="q-pass" data-type="select" data-export="sys:field:singapore_pass" data-required="1" data-hidden-by-condition="1" aria-hidden="true"><label for="form_g26" class="form_label">Singapore Pass Type<br><em>If you are a Foreigner and <u>currently</u> holds a Singapore pass, please specify your <u>current</u> pass type. Please select "Not Applicable" if you do not hold any such document <u>currently</u>.</em></label><div class="form_responses"><select id="form_g26" name="form_g26" required="required" data-handler-change="1" disabled="" data-ao-opts="pass"></select></div></div>
+<div class="form_question form_text form_layout_stacked hidden" data-type="text" data-export="sys:field:fin" data-mask="/^[FGMfgm]\d{7}[JKLMNPQRTUWXjklmnpqrtwx]$/" data-required="1" data-hidden-by-condition="1" aria-hidden="true"><label for="form_g27" class="form_label">Foreign Identification Number (FIN)</label><div class="form_responses"><input type="text" id="form_g27" name="form_g27" value="" minlength="9" maxlength="9" aria-describedby="form_g27_maxlength" class="maxlength_enabled minlength_enabled" required="required" disabled=""></div></div>
+<div class="form_question form_text form_layout_stacked hidden" data-type="text" data-export="sys:field:nric_number" data-mask="/^[STst]\d{7}[A-JZa-jz]$/" data-required="1" data-hidden-by-condition="1" aria-hidden="true"><label for="form_g28" class="form_label">NRIC</label><div class="form_responses"><input type="text" id="form_g28" name="form_g28" value="" minlength="9" maxlength="9" aria-describedby="form_g28_maxlength" class="maxlength_enabled minlength_enabled" required="required" disabled=""></div></div>
+<div class="form_question form_header form_layout_stacked" data-type="header"><div class="form_label">Contact Information</div></div>
+<div class="form_question form_p form_layout_stacked" data-type="p"><div class="form_label"><h3><strong>Email</strong></h3></div></div>
+<div class="form_question form_text form_layout_stacked" data-type="text" data-export="sys:email" data-mask="email" data-readonly="1"><label for="form_g31" class="form_label">Primary/Login Email Address</label><div class="form_responses"><input type="email" id="form_g31" name="form_g31" value="applicant@example.com" readonly=""></div></div>
+<div class="form_question form_p form_layout_stacked" data-type="p"><div class="form_label"><a href="https://gradapp.nus.edu.sg/account/migrate">Update Primary/ Login Email Address</a></div></div>
+</div>
+<div class="form_page form_page_2">
+<div class="form_question form_text form_layout_stacked" data-type="text" data-export="sys:device:value^4" data-required="1"><label for="form_g34" class="form_label">Alternate Personal Email Address</label><div class="form_responses"><input type="text" id="form_g34" name="form_g34" value="" required="required"></div></div>
+<div class="form_question form_text hidden form_layout_stacked" data-type="text" data-export="sys:device:type^4" data-invisible="1"><label for="form_g35" class="form_label">HIDDEN: Type</label><div class="form_responses"><input type="text" id="form_g35" name="form_g35" value="" data-formula="'email'"></div></div>
+<div class="form_question form_text hidden form_layout_stacked" data-type="text" data-export="sys:device:priority^4" data-invisible="1"><label for="form_g36" class="form_label">HIDDEN: Priority</label><div class="form_responses"><input type="text" id="form_g36" name="form_g36" value="" data-formula="'-1'"></div></div>
+<div class="form_question form_p form_layout_stacked" data-type="p"><div class="form_label"><hr></div></div>
+<div class="form_question form_p form_layout_stacked" data-type="p"><div class="form_label"><em><strong>Note: </strong>Please use English characters and punctuation only. Numbers and international postal codes are allowed.</em></div></div>
+<div class="form_question form_p form_layout_stacked" data-type="p"><div class="form_label"><h3><strong>Current Address&nbsp;<span>*</span></strong></h3></div></div>
+<div class="form_question form_address form_layout_table" data-type="address" data-export="sys:address" data-required="1"><fieldset><div><label class="form_label" for="form_g40_country">Country</label><div class="form_responses"><select id="form_g40_country" name="form_g40_country" required="required" data-ao-opts="country-address" data-ao-value="SN"></select></div></div><div><label class="form_label" for="form_g40_street">Street</label><div class="form_responses"><textarea cols="64" id="form_g40_street" maxlength="256" name="form_g40_street" rows="2" wrap="soft" aria-autocomplete="list" aria-expanded="false" role="combobox" aria-owns="suggest_g41" aria-controls="suggest_g41" class="maxlength_enabled" required="required"></textarea></div></div><div><label class="form_label" for="form_g40_city">City</label><div class="form_responses"><input id="form_g40_city" maxlength="64" name="form_g40_city" type="text" value="" class="maxlength_enabled" required="required"></div></div><div class="address-row"><label class="form_label" id="form_g40_label" for="form_g40_region" data-default="">Region</label><div class="form_responses"><select id="form_g40_region" name="form_g40_region" required="required" data-ao-opts="region-sg"></select></div></div><div><label class="form_label" for="form_g40_postal">Postal Code</label><div class="form_responses"><input id="form_g40_postal" maxlength="16" name="form_g40_postal" type="text" value="" class="maxlength_enabled" required="required"></div></div></fieldset></div>
+<div class="form_question form_p form_layout_stacked" data-type="p"><div class="form_label"><hr></div></div>
+<div class="form_question form_p form_layout_stacked" data-type="p"><div class="form_label"><em><strong>Note: </strong>Please use English characters and punctuation only. Numbers and international postal codes are allowed.</em></div></div>
+<div class="form_question form_p form_layout_stacked" data-type="p"><div class="form_label"><h3><strong>Home Address</strong>&nbsp;<span>*</span></h3></div></div>
+<div class="form_question form_address form_layout_table" data-type="address" data-export="sys:permanent" data-required="1"><fieldset><div class="form_responses"><a href="//" data-copy="g40" class="address_copy">Same as Current Address</a></div><div><label class="form_label" for="form_g45_country">Country</label><div class="form_responses"><select id="form_g45_country" name="form_g45_country" required="required" data-ao-opts="country-address" data-ao-value="SN"></select></div></div><div><label class="form_label" for="form_g45_street">Street</label><div class="form_responses"><textarea cols="64" id="form_g45_street" maxlength="256" name="form_g45_street" rows="2" wrap="soft" aria-autocomplete="list" aria-expanded="false" role="combobox" aria-owns="suggest_g46" aria-controls="suggest_g46" class="maxlength_enabled" required="required"></textarea></div></div><div><label class="form_label" for="form_g45_city">City</label><div class="form_responses"><input id="form_g45_city" maxlength="64" name="form_g45_city" type="text" value="" class="maxlength_enabled" required="required"></div></div><div class="address-row"><label class="form_label" id="form_g45_label" for="form_g45_region" data-default="">Region</label><div class="form_responses"><select id="form_g45_region" name="form_g45_region" required="required" data-ao-opts="region-sg"></select></div></div><div><label class="form_label" for="form_g45_postal">Postal Code</label><div class="form_responses"><input id="form_g45_postal" maxlength="16" name="form_g45_postal" type="text" value="" class="maxlength_enabled" required="required"></div></div></fieldset></div>
+<div class="form_question form_p form_layout_stacked" data-type="p"><div class="form_label"><hr></div></div>
+<div class="form_question form_p form_layout_stacked" data-type="p"><div class="form_label"><h3><strong>Contact Numbers</strong></h3></div></div>
+<div class="form_question form_p form_layout_stacked" data-type="p"><div class="form_label"><p><em>Please enter your contact number(s) in this format: +Country Code-Area Code-</em>Contact Number.</p><em>E.g. +44-121-1234567 / +65-91000587 / +1-123-1234567</em></div></div>
+<div class="form_question form_text form_layout_stacked" data-type="text" data-export="sys:mobile" data-datatype="tel" data-required="1"><label for="form_g50" class="form_label">Mobile Number</label><div class="form_responses"><input type="tel" id="form_g50" name="form_g50" value="" aria-invalid="false" required="required"></div></div>
+<div class="form_question form_text hidden form_layout_stacked" data-type="text" data-export="sys:device:value" data-invisible="1"><label for="form_g51" class="form_label">HIDDEN: Mobile Device Value</label><div class="form_responses"><input type="text" id="form_g51" name="form_g51" value="" data-formula="@sys:mobile"></div></div>
+<div class="form_question form_text hidden form_layout_stacked" data-type="text" data-export="sys:device:priority" data-datatype="tel" data-invisible="1"><label for="form_g52" class="form_label">HIDDEN: Mobile Phone Priority</label><div class="form_responses"><input type="tel" id="form_g52" name="form_g52" value="" data-formula="'1'" aria-invalid="true" class="validate_error"></div></div>
+<div class="form_question form_text hidden form_layout_stacked" data-type="text" data-export="sys:device:type" data-invisible="1"><label for="form_g53" class="form_label">HIDDEN: Mobile Phone Type</label><div class="form_responses"><input type="text" id="form_g53" name="form_g53" value="" data-formula="'mobile'"></div></div>
+<div class="form_question form_text form_layout_stacked" data-type="text" data-export="sys:device:value^2" data-datatype="tel"><label for="form_g54" class="form_label">Alternate Contact Number</label><div class="form_responses"><input type="tel" id="form_g54" name="form_g54" value="" aria-invalid="false"></div></div>
+<div class="form_question form_text hidden form_layout_stacked" data-type="text" data-export="sys:device:type^2" data-invisible="1"><label for="form_g55" class="form_label">HIDDEN: Alt Phone Type</label><div class="form_responses"><input type="text" id="form_g55" name="form_g55" value="" data-formula="'altphone'"></div></div>
+<div class="form_question form_header form_layout_stacked" data-type="header"><div class="form_label">Next-of-Kin Information</div></div>
+<div class="form_question form_plugin:widget form_layout_stacked" data-type="plugin:widget"><label>Please provide details on your next-of-kin. <span>*</span></label><div class="form_responses"><table class="table sortable sortable_completed" data-limit="1" data-count="0"><colgroup><col><col></colgroup><thead><tr class="column"><th class="sortable_header">Name</th><th class="sortable_header">Relationship</th></tr><tr class="row_hover"><td colspan="2"><a class="widget_add" id="add_nok" data-href="/apply/frm?cmd=widget&amp;form=g58&amp;field=g57&amp;scope=app_hosted_page" href="//">Add Next-of-Kin</a></td></tr></thead><tbody></tbody></table></div></div>
+<div class="form_question form_header form_layout_stacked" data-type="header"><div class="form_label">Language Proficiency</div></div>
+<div class="form_question form_select form_layout_stacked" data-type="select" data-export="sys:field:native_lang" data-required="1"><label for="form_g60" class="form_label">What is your Native (First) Language?</label><div class="form_responses"><select id="form_g60" name="form_g60" required="required" data-handler-change="1" data-ao-opts="language"></select></div></div>
+<div class="form_question form_text form_layout_stacked hidden" data-type="text" data-export="sys:field:native_lang_other" data-required="1" data-hidden-by-condition="1" aria-hidden="true"><label for="form_g61" class="form_label">Other</label><div class="form_responses"><input type="text" id="form_g61" name="form_g61" value="" required="required" disabled=""></div></div>
+<div class="form_question form_p form_layout_stacked" data-type="p"><div class="form_label"><strong>Native Language Proficiency</strong></div></div>
+<div class="form_question form_likert form_layout_table" data-type="likert" data-export="sys:field:native_language_spoken" data-required="1"><fieldset id="form_g63" aria-labelledby="form_label-form_g63"><div class="form_responses_labels"><div class="form_response_label"><label for="form_g63_1">1 (Lowest)</label></div><div class="form_response_label"><label for="form_g63_2">2</label></div><div class="form_response_label"><label for="form_g63_3">3</label></div><div class="form_response_label"><label for="form_g63_4">4 (Highest)</label></div></div><div class="form_label" id="form_label-form_g63">Spoken</div><div class="form_responses"><div class="form_response"><div><input id="form_g63_1" type="radio" data-label="1 (Lowest)" aria-label="1 (Lowest)" data-text="1 (Lowest)" name="form_g63" value="1" required="required"></div></div><div class="form_response"><div><input id="form_g63_2" type="radio" data-label="2" aria-label="2" data-text="2" name="form_g63" value="2" required="required"></div></div><div class="form_response"><div><input id="form_g63_3" type="radio" data-label="3" aria-label="3" data-text="3" name="form_g63" value="3" required="required"></div></div><div class="form_response"><div><input id="form_g63_4" type="radio" data-label="4 (Highest)" aria-label="4 (Highest)" data-text="4 (Highest)" name="form_g63" value="4" required="required"></div></div></div></fieldset></div>
+<div class="form_question form_likert form_layout_table" data-type="likert" data-export="sys:field:native_language_written" data-required="1"><fieldset id="form_g64" aria-labelledby="form_label-form_g64"><div class="form_label" id="form_label-form_g64">Written</div><div class="form_responses"><div class="form_response"><div><input id="form_g64_1" type="radio" data-label="1 (Lowest)" aria-label="1 (Lowest)" data-text="1 (Lowest)" name="form_g64" value="1" required="required"></div></div><div class="form_response"><div><input id="form_g64_2" type="radio" data-label="2" aria-label="2" data-text="2" name="form_g64" value="2" required="required"></div></div><div class="form_response"><div><input id="form_g64_3" type="radio" data-label="3" aria-label="3" data-text="3" name="form_g64" value="3" required="required"></div></div><div class="form_response"><div><input id="form_g64_4" type="radio" data-label="4 (Highest)" aria-label="4 (Highest)" data-text="4 (Highest)" name="form_g64" value="4" required="required"></div></div></div></fieldset></div>
+</div>
+<div class="form_page form_page_3">
+<div class="form_question form_plugin:widget form_layout_stacked" data-type="plugin:widget"><label>You may report any additional language(s) in which you are proficient below.
+<hr></label><div class="form_responses"><table class="table sortable sortable_completed"><colgroup><col><col><col></colgroup><thead><tr class="column"><th class="sortable_header">Language</th><th class="sortable_header">Spoken Proficiency</th><th class="sortable_header">Written Proficiency</th></tr><tr class="row_hover"><td colspan="3"><a class="widget_add" data-href="/apply/frm?cmd=widget&amp;form=g68&amp;field=g67&amp;scope=app_hosted_page" href="//">Add Language</a></td></tr></thead><tbody></tbody></table></div></div>
+</div>
+</div></div></div><div class="action"><button class="default" type="button">Continue</button></div></form>
+
+<div class="dialog_host ui-draggable" id="nok-host" hidden>
+<div class="dialog dialog_closeable" role="dialog" aria-hidden="false" aria-label="Next of Kin Information"><form action="frm?cmd=widget&amp;form=d0&amp;field=d1&amp;scope=app_hosted_page"><div class="header ui-draggable-handle dialog_closeable">Next of Kin Information<div class="dialog_close" aria-label="Close" role="button" aria-pressed="false" title="Close"></div></div><div class="content"><div id="form_contents"><div class="form_container"><div class="form_pages"><div class="form_page form_page_1">
+<div class="form_question form_radio hidden form_layout_table" data-type="radio" data-export="sys:relationship:field:rel_nok" data-invisible="1"><fieldset id="form_d2" aria-labelledby="form_label-form_d2"><div class="form_label" id="form_label-form_d2">HIDDEN: Next-of-Kin</div><div class="form_responses"><div class="form_response"><input id="form_d2_1" type="radio" data-text="Yes" name="form_d2" checked="checked" value="1"><label for="form_d2_1">Yes</label></div><div class="form_response"><input id="form_d2_2" type="radio" data-text="No" name="form_d2" value="0"><label for="form_d2_2">No</label></div></div></fieldset></div>
+<div class="form_question form_text form_layout_table" data-type="text" data-export="sys:relationship:last" data-required="1"><label for="form_d3" class="form_label">Family (Last)<br>
+Name</label><div class="form_responses"><input type="text" id="form_d3" name="form_d3" value="" required="required"></div></div>
+<div class="form_question form_text form_layout_table" data-type="text" data-export="sys:relationship:first" data-required="1"><label for="form_d4" class="form_label">Given Name</label><div class="form_responses"><input type="text" id="form_d4" name="form_d4" value="" required="required"></div></div>
+<div class="form_question form_select form_layout_table" data-type="select" data-export="sys:relationship:type" data-required="1"><label for="form_d5" class="form_label">Relationship</label><div class="form_responses"><select id="form_d5" name="form_d5" required="required" data-handler-change="1" data-ao-opts="nok-relationship"></select></div></div>
+<div class="form_question form_text form_layout_table hidden" data-type="text" data-export="sys:relationship:field:rel_other" data-required="1" data-hidden-by-condition="1" aria-hidden="true"><label for="form_d6" class="form_label">Others</label><div class="form_responses"><input type="text" id="form_d6" name="form_d6" value="" placeholder="Please specify" required="required" disabled=""></div></div>
+<div class="form_question form_text form_layout_table" data-type="text" data-export="sys:relationship:email" data-datatype="email" data-mask="email"><label for="form_d7" class="form_label">Email Address</label><div class="form_responses"><input type="email" id="form_d7" name="form_d7" value=""></div></div>
+<div class="form_question form_p form_layout_table" data-type="p"><div class="form_label"><p><em>Please enter next-of-kin's phone number in this format: +Country Code-Area Code-Phone Number.</em></p><em>E.g., +44-121-1234567 / +65-91000587 / +1-123-1234567</em></div></div>
+<div class="form_question form_text form_layout_table" data-type="text" data-export="sys:relationship:phone" data-datatype="tel" data-required="1"><label for="form_d9" class="form_label">Phone Number</label><div class="form_responses"><input type="tel" id="form_d9" name="form_d9" value="" required="required"></div></div>
+<div class="form_question form_header form_layout_table" data-type="header"><div class="form_label">Address</div></div>
+<div class="form_question form_address form_layout_table" data-type="address" data-export="sys:relationship:address" data-required="1"><fieldset><div><label class="form_label" for="form_d11_country">Country</label><div class="form_responses"><select id="form_d11_country" name="form_d11_country" required="required" data-ao-opts="country-address" data-ao-value="SN"></select></div></div><div><label class="form_label" for="form_d11_street">Street</label><div class="form_responses"><textarea cols="64" id="form_d11_street" maxlength="256" name="form_d11_street" rows="2" wrap="soft" aria-autocomplete="list" aria-expanded="false" role="combobox" aria-owns="suggest_d12" aria-controls="suggest_d12" class="maxlength_enabled" required="required"></textarea></div></div><div><label class="form_label" for="form_d11_city">City</label><div class="form_responses"><input id="form_d11_city" maxlength="64" name="form_d11_city" type="text" value="" class="maxlength_enabled" required="required"></div></div><div class="address-row"><label class="form_label" id="form_d11_label" for="form_d11_region" data-default="">Region</label><div class="form_responses"><select id="form_d11_region" name="form_d11_region" required="required" data-ao-opts="region-sg"></select></div></div><div><label class="form_label" for="form_d11_postal">Postal Code</label><div class="form_responses"><input id="form_d11_postal" maxlength="16" name="form_d11_postal" type="text" value="" class="maxlength_enabled" required="required"></div></div></fieldset></div>
+</div></div></div></div></div><div class="action"><button class="default" type="button">Save</button><button type="button">Cancel</button></div></form></div>
+</div>
+
+<template data-ao-set="salutation">
+Mr.
+Miss
+Ms.
+Mrs.
+Mdm.
+Dr.</template>
+<template data-ao-set="suffix">
+Jr.
+Sr.
+I
+II
+III
+IV
+V</template>
+<template data-ao-set="month">
+January	01
+February	02
+March	03
+April	04
+May	05
+June	06
+July	07
+August	08
+September	09
+October	10
+November	11
+December	12</template>
+<template data-ao-set="day">
+@range 1 31 pad2</template>
+<template data-ao-set="year-dob">
+@range 2016 1926</template>
+<template data-ao-set="race">
+Chinese	#
+Malay	#
+Indian	#
+Eurasian	#
+Others	#</template>
+<template data-ao-set="residency">
+Singapore Citizen	#
+Singapore Permanent Resident	#
+Foreigner	#</template>
+<template data-ao-set="pass">
+Dependant's Pass	#
+Long-Term Visit Pass	#
+Short-Term Visit Pass	#
+Student's Pass	#
+Work Pass	#
+Not Applicable	#</template>
+<template data-ao-set="region-sg">Select Region
+Central Singapore
+North East
+North West
+South East
+South West</template>
+<template data-ao-set="language">
+English	EN
+Malay	ML
+Chinese	CM
+Japanese	JA
+Croatian	HR
+Dutch	DU
+French	FR
+German	GE
+Hungarian	HU
+Italian	IT
+Korean	KO
+Polish	PH
+Romanian	RO
+Russian	RU
+Spanish	SP
+Swedish	SW
+Tamil	TI
+Arabic	AR
+Bahasa Indonesia	BH
+Hindi	HI
+Thai	TH
+Vietnamese	VI
+Other	OT</template>
+<template data-ao-set="nok-relationship">
+Father	#
+Mother	#
+Brother	#
+Sister	#
+Uncle	#
+Aunt	#
+Grandfather	#
+Grandmother	#
+Husband	#
+Wife	#
+Son	#
+Daughter	#
+Nephew	#
+Niece	#
+Grandson	#
+Granddaughter	#
+Father-in-Law	#
+Mother-in-Law	#
+Son-in-Law	#
+Daughter-in-Law	#
+Brother-in-Law	#
+Sister-in-Law	#
+Cousin	#
+Guardian	#
+Step-Father	#
+Step-Mother	#
+Step-Brother	#
+Step-Sister	#
+Others	#</template>
+</body></html>

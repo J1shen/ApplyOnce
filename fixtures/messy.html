@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Graduate Admissions Portal</title>
+</head>
+<body>
+  <!-- 不规范的写法:没有 for 的标签、表格布局、问题容器、只有占位符、拆成三个下拉的日期、
+       非标准国家名、自定义字段、规则认不出来的问题。用来测试规则的边界和 AI 兜底。 -->
+  <h1>State University Graduate Application</h1>
+  <form id="app">
+    <h2>Biographical Information</h2>
+    <table>
+      <tr><td>Given name(s)</td><td><input name="q_9f1c2a" /></td></tr>
+      <tr><td>Family name / Surname</td><td><input name="q_7b3e10" /></td></tr>
+      <tr><td>Date of birth (MM/DD/YYYY)</td><td><input name="q_dob_txt" /></td></tr>
+    </table>
+
+    <div class="form_question">
+      <div class="form_label">Country of Citizenship</div>
+      <div class="form_responses">
+        <select name="q_cit">
+          <option value=""></option>
+          <option value="1001">Canada</option>
+          <option value="1002">China, People's Republic of</option>
+          <option value="1003">Hong Kong S.A.R.</option>
+          <option value="1004">United States of America</option>
+        </select>
+      </div>
+    </div>
+
+    <h3>Birth Date</h3>
+    <div class="form_question">
+      <div class="form_label">Month</div>
+      <select name="bd_m"><option value=""></option><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select>
+    </div>
+    <div class="form_question">
+      <div class="form_label">Day</div>
+      <select name="bd_d"><option value=""></option>
+        <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option><option>31</option>
+      </select>
+    </div>
+    <div class="form_question">
+      <div class="form_label">Year</div>
+      <select name="bd_y"><option value=""></option><option>2004</option><option>2003</option><option>2002</option><option>2001</option><option>2000</option><option>1999</option></select>
+    </div>
+
+    <h2>Contact</h2>
+    <input name="q_mobile" placeholder="Mobile number" />
+    <div class="form_question"><div class="form_label">WeChat ID</div><input name="q_wechat" /></div>
+
+    <h2>Academic History</h2>
+    <div class="form_question"><div class="form_label">Undergraduate institution</div><input name="q_ug" /></div>
+    <div class="form_question"><div class="form_label">Cumulative GPA (4.0 scale)</div><input name="q_gpa" /></div>
+    <div class="form_question"><div class="form_label">Expected graduation date</div><input type="month" name="q_grad" /></div>
+    <div class="form_question"><div class="form_label">Reason for leaving</div><input name="q_reason" /></div>
+
+    <h2>Additional Questions</h2>
+    <div class="form_question">
+      <div class="form_label">How did you hear about our program?</div>
+      <select name="q_hear"><option value=""></option><option value="web">Website</option><option value="friend">Friend</option><option value="fair">Education fair</option></select>
+    </div>
+    <div class="form_question">
+      <div class="form_label">Hometown</div>
+      <input name="q_hometown" />
+    </div>
+    <div class="form_question">
+      <div class="form_label">Have you previously applied to this university?</div>
+      <label><input type="radio" name="q_prev" value="Y" /> Yes</label>
+      <label><input type="radio" name="q_prev" value="N" /> No</label>
+    </div>
+  </form>
+</body>
+</html>

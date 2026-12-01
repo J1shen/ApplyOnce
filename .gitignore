@@ -1,0 +1,11 @@
+node_modules
+.output
+.wxt
+test-results
+playwright-report
+*.log
+.DS_Store
+.env
+.env.*
+coverage
+*.local

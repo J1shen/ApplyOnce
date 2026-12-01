@@ -1,0 +1,15 @@
+@from country-birth
+@remove
+@remove Bahamas, The
+@remove Gambia, The
+@remove Korea, North
+@remove Korea, South
+@rename Bonaire, Sint Eustatius, and Saba => Bonaire, Sint Eustatius, and ...
+@rename Falkland Islands (Islas Malvinas) => Falkland Islands (Islas Malvi...
+@rename Heard Island and McDonald Islands => Heard Island and McDonald Isl...
+@rename South Georgia and the South Sandwich Islands => South Georgia and the South S...
+North Korea	KN
+South Korea	KS
+The Bahamas	BF
+The Gambia	GA
+@sort

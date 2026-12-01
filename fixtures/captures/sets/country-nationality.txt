@@ -1,0 +1,47 @@
+@from country-birth
+@remove Cabo Verde
+@remove Congo (Democratic Republic of)
+@remove Congo (Republic of)
+@remove Eswatini
+@remove French Southern Territories
+@remove Holy See
+@remove Hong Kong
+@remove Isle of Man
+@remove Macao
+@remove Naoero
+@remove North Macedonia
+@remove Singapore
+@remove Svalbard and Jan Mayen
+@remove Taiwan
+@remove Turkiye
+@remove Viet Nam
+Ashmore and Cartier Islands	AT
+Bassas Da India	BS
+Cape Verde	CV
+China / Hong Kong S.A.R.	HK
+China / Macau S.A.R.	MC
+China / Taiwan	TW
+Clipperton Island	IP
+Congo (Brazzaville)	CF
+Congo (Kinshasa)	CG
+Coral Sea Islands	CR
+Europa Island	EU
+Foreign/Unknown	XX
+French Southern and Antarctic Lands	FS
+Gaza Strip	GZ
+Glorioso Islands	GO
+Jan Mayen	JN
+Juan De Nova Island	JU
+Macedonia, The Former Yugoslav Republic of	MK
+Man, Isle of	IM
+Nauru	NR
+Netherlands Antilles	NT
+Spratly Islands	PG
+Svalbard	SV
+Swaziland	WZ
+Tromelin Island	TE
+Turkey	TU
+Vatican City	VT
+Vietnam	VM
+Yugoslavia	YI
+@sort

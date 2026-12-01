@@ -1,0 +1,222 @@
+<!doctype html>
+<!--
+  NUS GDA3(Slate)Academic Qualifications 页,点了 "Add Undergraduate Institution" 打开的弹窗是真实结构(2026-11-30 取)。
+  外面的页面只保留了标题和添加链接。弹窗里删掉了 3 个文件上传题。
+  学位名称原有 332 项、专业原有 538 项、授课语言原有 23 项,这里只留了一部分(计算机/工程相关的都在);其余下拉选项是完整的。
+-->
+<html><head><meta charset="utf-8"><title>Academic Qualifications</title></head>
+<body>
+<form action="frm?a0"><h1>Academic Qualifications</h1><div class="form_container"><div class="form_pages"><div class="form_page form_page_1">
+<div class="form_question form_header form_layout_stacked" data-type="header"><div class="form_label">Undergraduate Academic Qualifications</div></div>
+<div class="form_question form_p form_layout_stacked" data-type="p"><div class="form_label">Please provide information on all undergraduate institutions you have attended.</div></div>
+<div class="form_question form_plugin:widget form_layout_stacked" data-type="plugin:widget"><div class="form_responses"><table class="table sortable"><thead><tr class="column"><th>Institution</th><th>Degree</th></tr><tr class="row_hover"><td colspan="2"><a class="widget_add" href="//">Add Undergraduate Institution</a></td></tr></thead><tbody id="ug-list"></tbody></table></div></div>
+<div class="form_question form_radio form_layout_stacked" data-type="radio" data-export="sys:field:has_pg_degree" data-required="1"><fieldset id="form_a1" aria-labelledby="form_label-form_a1"><div class="form_label" id="form_label-form_a1">Do you have any postgraduate academic qualifications?</div><div class="form_responses"><div class="form_response"><input id="form_a1_1" type="radio" name="form_a1" value="1" required="required"><label for="form_a1_1">Yes</label></div><div class="form_response"><input id="form_a1_2" type="radio" name="form_a1" value="0" required="required"><label for="form_a1_2">No</label></div></div></fieldset></div>
+</div></div></div></form>
+
+<div class="dialog_host ui-draggable">
+<div class="dialog dialog_closeable" role="dialog" aria-hidden="false" aria-label="Undergraduate (UG) Education Details"><form action="frm?cmd=widget&amp;form=u0&amp;field=u1&amp;scope=app_hosted_page"><div class="header ui-draggable-handle dialog_closeable">Undergraduate (UG) Education Details<div class="dialog_close" aria-label="Close" role="button" aria-pressed="false" title="Close"></div></div><div class="content"><div id="form_contents"><div class="form_container"><div class="form_pages">
+<div class="form_page form_page_1">
+<div class="form_question form_header form_layout_table" data-type="header"><div class="form_label">UG University/Institute Details</div></div>
+<div class="form_question form_p form_layout_table" data-type="p"><div class="form_label"><strong>Important Notes:</strong><br>
+(1) Enter keyword(s) of your university name and select it from the suggestions whenever possible.<br>
+(2) If your university is not listed, enter the full official name manually.<br>
+(3) If the university location is incorrect or not shown, you may update it manually.<br>
+(4) Use Latin letters only (A-Z).<br>
+(5) If&nbsp;your degree name is not listed, choose <strong>Bachelor's Degree</strong> or <strong>Diploma</strong>.</div></div>
+<div class="form_question form_text form_layout_table" data-type="text" data-export="sys:school:name" data-mask="/^[a-zA-ZÀ-ÿ0-9 '&amp;().@,\/-]+$/" data-required="1"><label for="form_u4" class="form_label">UG University</label><div class="form_responses"><input type="text" id="form_u4" name="form_u4" value="" required="required" aria-autocomplete="list" aria-expanded="false" role="combobox" aria-owns="suggest_u5" aria-controls="suggest_u5"></div></div>
+<div class="form_question form_text form_layout_table" data-type="text" data-export="sys:school:field:school_college"><label for="form_u6" class="form_label">UG College</label><div class="form_responses"><input type="text" id="form_u6" name="form_u6" value=""></div></div>
+<div class="form_question form_p form_layout_table" data-type="p"><div class="form_label"><span><em><em>Note: Please fill in this&nbsp;field if your university is associated with a specific college or division. If this does not apply to your institution, you may leave this field blank.</em></em></span></div></div>
+<div class="form_question form_text hidden form_layout_table" data-type="text" data-export="sys:school:key" data-invisible="1"><label for="form_u8" class="form_label">HIDDEN: Key</label><div class="form_responses"><input type="text" id="form_u8" name="form_u8" value=""></div></div>
+<div class="form_question form_location_nopostal form_layout_table" data-type="location_nopostal" data-export="sys:school:location" data-required="1"><fieldset><div><label class="form_label" for="form_u9_country">Country</label><div class="form_responses"><select id="form_u9_country" name="form_u9_country" required="required" data-ao-opts="country-address" data-ao-value="SN"></select></div></div><div><label class="form_label" for="form_u9_city">City</label><div class="form_responses"><input id="form_u9_city" maxlength="64" name="form_u9_city" type="text" value="" class="maxlength_enabled" required="required"></div></div><div class="address-row"><label class="form_label" id="form_u9_label" for="form_u9_region" data-default="">Region</label><div class="form_responses"><select id="form_u9_region" name="form_u9_region" required="required" data-ao-opts="region-sg"></select></div></div></fieldset></div>
+<div class="form_question form_select form_layout_table" data-type="select" data-export="sys:school:language" data-required="1"><label for="form_u10" class="form_label">Language of Instruction (Main)</label><div class="form_responses"><select id="form_u10" name="form_u10" required="required" data-handler-change="1" data-ao-opts="language"></select></div></div>
+<div class="form_question form_text form_layout_table hidden" data-type="text" data-export="sys:school:field:school_lang_other" data-required="1" data-hidden-by-condition="1" aria-hidden="true"><label for="form_u11" class="form_label">Other Language</label><div class="form_responses"><input type="text" id="form_u11" name="form_u11" value="" required="required" disabled=""></div></div>
+<div class="form_question form_select form_layout_table" data-type="select" data-export="sys:school:type" data-required="1" aria-hidden="false"><label for="form_u12" class="form_label">Degree Type</label><div class="form_responses"><select id="form_u12" name="form_u12" required="required" data-handler-change="1" data-ao-opts="degree-type" data-ao-sel="1"></select></div></div>
+<div class="form_question form_select form_layout_table" data-type="select" data-export="sys:school:degree" data-required="1" aria-hidden="false"><label for="form_u13" class="form_label">Degree Name</label><div class="form_responses"><select id="form_u13" name="form_u13" required="required" data-handler-change="1" data-ao-opts="degree-name"></select></div></div>
+<div class="form_question form_text form_layout_table hidden" data-type="text" data-export="sys:school:field:school_qualification_type_name" data-required="1" data-hidden-by-condition="1" aria-hidden="true"><label for="form_u14" class="form_label">Other Degree Name:</label><div class="form_responses"><input type="text" id="form_u14" name="form_u14" value="" required="required" disabled=""></div></div>
+<div class="form_question form_select form_layout_table" data-type="select" data-export="sys:school:field:school_academic_load"><label for="form_u15" class="form_label">Degree Commitment</label><div class="form_responses"><select id="form_u15" name="form_u15" data-ao-opts="commitment"></select></div></div>
+<div class="form_question form_select form_layout_table" data-type="select" data-export="sys:school:field:school_study_format" data-required="1"><label for="form_u16" class="form_label">Degree Format</label><div class="form_responses"><select id="form_u16" name="form_u16" required="required" data-ao-opts="format"></select></div></div>
+<div class="form_question form_select form_layout_table" data-type="select" data-export="sys:school:field:school_campus_location" data-required="1"><label for="form_u17" class="form_label">Degree Location</label><div class="form_responses"><select id="form_u17" name="form_u17" required="required" data-ao-opts="campus"></select></div></div>
+<div class="form_question form_p form_layout_table" data-type="p"><div class="form_label"><span><em>Note: Satellite campus means the campus is located in another city or country.</em></span></div></div>
+<div class="form_question form_header form_layout_table" data-type="header"><div class="form_label">Qualification Details</div></div>
+<div class="form_question form_checkbox form_layout_table" data-type="checkbox" data-export="sys:school:field:school_area_of_discipline" data-required="1"><fieldset id="form_u20" aria-labelledby="form_label-form_u20"><div class="form_label" id="form_label-form_u20">Discipline</div><div class="form_responses"><div class="form_response"><input id="form_u20_1" type="checkbox" data-text="Finance, Accounting, Management, Economics" name="form_u20" value="u21" required="required" data-handler-change="1"><label for="form_u20_1">Finance, Accounting, Management, Economics</label></div><div class="form_response"><input id="form_u20_2" type="checkbox" data-text="Science, Technology, Engineering, Mathematics, Health Sciences" name="form_u20" value="u22" required="required" data-handler-change="1"><label for="form_u20_2">Science, Technology, Engineering, Mathematics, Health Sciences</label></div><div class="form_response"><input id="form_u20_3" type="checkbox" data-text="Social Sciences, International Affairs, Politics Policies" name="form_u20" value="u23" required="required" data-handler-change="1"><label for="form_u20_3">Social Sciences, International Affairs, Politics Policies</label></div><div class="form_response"><input id="form_u20_4" type="checkbox" data-text="Communication &amp; Media Studies, Arts &amp; Design, Music" name="form_u20" value="u24" required="required" data-handler-change="1"><label for="form_u20_4">Communication &amp; Media Studies, Arts &amp; Design, Music</label></div><div class="form_response"><input id="form_u20_5" type="checkbox" data-text="Law and Legal Studies" name="form_u20" value="u25" required="required" data-handler-change="1"><label for="form_u20_5">Law and Legal Studies</label></div></div></fieldset></div>
+<div class="form_question form_multiselect form_layout_table" data-type="multiselect" data-export="sys:school:field:school_field_of_study" data-required="1" aria-hidden="false"><label for="form_u26" class="form_label">Field / Major</label><div class="form_responses"><select size="12" class="expanded" id="form_u26" name="form_u26" multiple="multiple" required="required" data-ao-opts="field"></select></div></div>
+<div class="form_question form_p form_layout_table" data-type="p"><div class="form_label"><hr></div></div>
+</div>
+<div class="form_page form_page_2">
+<div class="form_question form_checkbox form_layout_table" data-type="checkbox" data-export="sys:school:field:school_no_gpa"><fieldset id="form_u29" aria-labelledby="form_label-form_u29"><div class="form_label" id="form_label-form_u29">If your results have no CAP / GPA / Grade / Equivalent, please select 'Not Applicable'</div><div class="form_responses"><div class="form_response"><input id="form_u29_1" type="checkbox" data-text="Not Applicable" name="form_u29" value="1" data-handler-change="1"><label for="form_u29_1">Not Applicable</label></div></div></fieldset></div>
+</div>
+<div class="form_page form_page_3" aria-hidden="false">
+<div class="form_question form_text form_layout_table" data-type="text" data-export="sys:school:gpa" data-datatype="real" data-mask="0.##" data-required="1"><label for="form_u31" class="form_label">Marks Received</label><div class="form_responses"><input type="text" id="form_u31" name="form_u31" value="" required="required"></div></div>
+<div class="form_question form_p form_layout_table" data-type="p"><div class="form_label"><span><em>CAP / GPA / Grade / Equivalent</em></span></div></div>
+<div class="form_question form_p form_layout_table" data-type="p"><div class="form_label"><span><em>1) Please enter numerical marks.<br><span><em>2) For example: If you have a Grade Point Average (GPA) score of 4.8/5.0, please key 4.8 under GPA/CAP/Average Marks and 5.0 under Full Marks.</em></span><br>
+3) If your institution does not use a numerical scale, please convert your grade to a percentage equivalent and upload your university's grading scale as one of the supporting documents.</em></span></div></div>
+<div class="form_question form_p form_layout_table" data-type="p"><div class="form_label"><span><em>If you have not received your final grade, please enter your current or projected grade.</em></span></div></div>
+<div class="form_question form_p form_layout_table" data-type="p"><div class="form_label"><hr></div></div>
+</div>
+<div class="form_page form_page_4" aria-hidden="false">
+<div class="form_question form_text form_layout_table" data-type="text" data-export="sys:school:gpaScale" data-datatype="real" data-mask="0.##" data-required="1"><label for="form_u37" class="form_label">Full Marks</label><div class="form_responses"><input type="text" id="form_u37" name="form_u37" value="" required="required"></div></div>
+<div class="form_question form_p form_layout_table" data-type="p"><div class="form_label"><span><em>CAP / GPA / Grade / Equivalent</em></span></div></div>
+<div class="form_question form_p form_layout_table" data-type="p"><div class="form_label"><span><em>1) Please enter numerical marks.<br>
+2) For example: If you have a Grade Point Average (GPA) score of 4.8/5.0, please key 4.8 under GPA/CAP/Average Marks and 5.0 under Full Marks.<br>
+3)&nbsp;<span><em>If your institution does not use a numerical scale, please try to convert it to a numerical equivalent and upload your university's grading scale as one of the supporting documents.</em></span></em></span></div></div>
+<div class="form_question form_p form_layout_table" data-type="p"><div class="form_label"><hr></div></div>
+</div>
+<div class="form_page form_page_5">
+<div class="form_question form_text form_layout_table" data-type="text" data-export="sys:school:class_rank" data-datatype="int" data-mask="#"><label for="form_u42" class="form_label">Cohort Ranking</label><div class="form_responses"><input type="text" id="form_u42" name="form_u42" value=""></div></div>
+<div class="form_question form_text form_layout_table" data-type="text" data-export="sys:school:class_size" data-datatype="int" data-mask="#"><label for="form_u43" class="form_label">Cohort Size</label><div class="form_responses"><input type="text" id="form_u43" name="form_u43" value=""></div></div>
+<div class="form_question form_p form_layout_table" data-type="p"><div class="form_label"><span><em>If available, please enter the ranking you have achieved.</em></span></div></div>
+<div class="form_question form_p form_layout_table" data-type="p"><div class="form_label"><hr></div></div>
+</div>
+<div class="form_page form_page_6">
+<div class="form_question form_select form_layout_table" data-type="select" data-export="sys:school:field:school_degree_classification" data-required="1"><label for="form_u47" class="form_label">Degree Classification</label><div class="form_responses"><select id="form_u47" name="form_u47" required="required" data-ao-opts="classification"></select></div></div>
+</div>
+<div class="form_page form_page_8">
+<div class="form_question form_dateym form_layout_table" data-type="dateym" data-export="sys:school:from" data-datatype="date" data-required="1"><fieldset><legend>Programme Start</legend><div class="form_label">Programme Start</div><div class="form_responses"><select aria-label="Month" id="form_u50_m" name="form_u50_m" required="required" data-ao-opts="month"></select><select aria-label="Year" id="form_u50_y" name="form_u50_y" required="required" data-ao-opts="year-start"></select></div></fieldset></div>
+<div class="form_question form_dateym form_layout_table" data-type="dateym" data-export="sys:school:to" data-datatype="date" data-required="1"><fieldset><legend>Programme End</legend><div class="form_label">Programme End</div><div class="form_responses"><select aria-label="Month" id="form_u51_m" name="form_u51_m" required="required" data-ao-opts="month"></select><select aria-label="Year" id="form_u51_y" name="form_u51_y" required="required" data-ao-opts="year-end"></select></div></fieldset></div>
+<div class="form_question form_p form_layout_table" data-type="p"><div class="form_label"><span><em>Month and Year where you complete and satisfy all programme requirements.</em></span></div></div>
+</div>
+<div class="form_page form_page_9">
+<div class="form_question form_dateym form_layout_table" data-type="dateym" data-export="sys:school:field:degree_comp_date" data-datatype="date"><fieldset><legend>Degree Conferred Date</legend><div class="form_label">Degree Conferred Date</div><div class="form_responses"><select aria-label="Month" id="form_u54_m" name="form_u54_m" data-ao-opts="month"></select><select aria-label="Year" id="form_u54_y" name="form_u54_y" data-ao-opts="year-end"></select></div></fieldset></div>
+<div class="form_question form_p form_layout_table" data-type="p"><div class="form_label"><span><em>Month and Year where you <u>officially</u> end the programme. Expected, if applicable</em></span></div></div>
+</div>
+<div class="form_page form_page_10">
+<div class="form_question form_header form_layout_table" data-type="header"><div class="form_label">Financial Support Details</div></div>
+<div class="form_question form_p form_layout_table" data-type="p"><div class="form_label">Were you under any sponsorship / scholarship / subsidy for your undergraduate studies? If you are not, please select "Not Applicable"</div></div>
+<div class="form_question form_select form_layout_table" data-type="select" data-export="sys:school:field:school_financial_support" data-required="1"><label for="form_u59" class="form_label">Source of Finance</label><div class="form_responses"><select id="form_u59" name="form_u59" required="required" data-handler-change="1" data-ao-opts="finance"></select></div></div>
+<div class="form_question form_text form_layout_table hidden" data-type="text" data-export="sys:school:field:school_financial_support_other" data-required="1" data-hidden-by-condition="1" aria-hidden="true"><label for="form_u60" class="form_label">Others</label><div class="form_responses"><input type="text" id="form_u60" name="form_u60" value="" required="required" disabled=""></div></div>
+</div>
+<div class="form_page form_page_11 hidden" data-hidden-by-condition="1" aria-hidden="true">
+<div class="form_question form_text form_layout_table" data-type="text" data-export="sys:school:field:school_awarding_body"><label for="form_u62" class="form_label">Name of Sponsor</label><div class="form_responses"><input type="text" id="form_u62" name="form_u62" value="" disabled=""></div></div>
+<div class="form_question form_text form_layout_table" data-type="text" data-export="sys:school:field:school_financial_support_name" data-required="1"><label for="form_u63" class="form_label">Scholarship Name</label><div class="form_responses"><input type="text" id="form_u63" name="form_u63" value="" required="required" disabled=""></div></div>
+<div class="form_question form_textarea form_layout_table" data-type="textarea" data-export="sys:school:field:school_financial_details"><label for="form_u65" class="form_label">Details</label><div class="form_responses"><textarea rows="2" wrap="soft" cols="48" id="form_u65" name="form_u65" disabled=""></textarea></div></div>
+</div>
+</div></div></div></div><div class="action"><button class="default" type="button">Save</button><button type="button">Cancel</button></div></form></div>
+</div>
+
+<template data-ao-set="degree-type">
+Bachelor	B
+Master	M
+PhD	P
+Graduate Diploma	G
+Graduate Certificate	C
+Diploma	D</template>
+<template data-ao-set="degree-name">
+ACCA Advanced Diploma (Accounting &amp; Business)	#
+B.Sc. (Applied Biology) Hons	#
+B.Sc. in Computer Science &amp; Engineering	#
+Bachelor Degree in Statistics and Finance	#
+Bachelor of Accountancy	#
+Bachelor of Advanced Computing	#
+Bachelor of Applied Computing	#
+Bachelor of Arts	#
+Bachelor of Business Administration	#
+Bachelor of Computer Engineering	#
+Bachelor of Computer Science	#
+Bachelor of Computing	#
+Bachelor of Economics	#
+Bachelor of Engineering	#
+Bachelor of Engineering (Biomedical Engineering)	#
+Bachelor of Engineering in Data Science	#
+Bachelor of Engineering in Electronic and Electrical Engineering	#
+Bachelor of Information Technology	#
+Bachelor of Science	#
+Bachelor of Science (Computer System Engineering)	#
+Bachelor of Science in Computer Science	#
+Bachelor of Science in Electrical Engineering	#
+Bachelor of Software Engineering	#
+Bachelor's Degree	#
+Diploma in Computer Science	#
+Dual/Double Bachelor's Degree	#
+Other Bachelor Degree	#</template>
+<template data-ao-set="commitment">
+Full-Time	#
+Part-Time	#
+Flex	#</template>
+<template data-ao-set="format">
+Campus	#
+Distance Learning	#
+Online	#</template>
+<template data-ao-set="campus">
+Main Campus	#
+Satellite Campus	#</template>
+<template data-ao-set="field">Artificial Intelligence	#
+Computer Science and Technology	#
+Cyberspace Security	#
+Data Science and Big Data Technology	#
+Electronic Information Engineering	#
+Electronic Information Science and Technology	#
+Applied Computing	#
+Computational Science	#
+Computer &amp; Information Sciences	#
+Computer Engineering	#
+Computer Science	#
+Computing	#
+Data Science	#
+Electrical &amp; Computer Engineering	#
+Electrical Engineering	#
+Information Systems	#
+Information Technology	#
+Software Engineering	#
+Computer / Data / Information Science	#</template>
+<template data-ao-set="classification">
+Honours Class 1	#
+Honours Class 2	#
+Honours Class 2A (Upper Division)	#
+Honours Class 2B (Lower Division)	#
+Honours Class 3	#
+Honours with Highest Distinction	#
+Honours with Distinction	#
+Honours with Merit	#
+Honours Pass	#
+Honours	#
+Other Honours	#
+Ordinary Pass with Distinction	#
+Ordinary Pass with Merit	#
+Ordinary Pass	#
+Pass	#
+Pass with Merit	#
+Summa Cum Laude	#
+Magna Cum Laude	#
+Cum Laude	#
+Postgraduate Diploma Certificate	#
+Other Diploma Certificate	#
+None	#
+Not Applicable	#</template>
+<template data-ao-set="month">
+January	01
+February	02
+March	03
+April	04
+May	05
+June	06
+July	07
+August	08
+September	09
+October	10
+November	11
+December	12</template>
+<template data-ao-set="year-start">
+@range 2026 1956</template>
+<template data-ao-set="year-end">
+@range 2029 1956</template>
+<template data-ao-set="finance">
+Singapore Government Scholarship	#
+Singapore Government Subsidy	#
+Non-Singapore Government Scholarship/Subsidy	#
+Company / Institution Scholarship	#
+Company / Institution Subsidy	#
+Others	#
+Not Applicable	#</template>
+<template data-ao-set="region-sg">Select Region
+Central Singapore
+North East
+North West
+South East
+South West</template>
+<template data-ao-set="language">
+English	EN
+Malay	ML
+Chinese	CM
+Japanese	JA
+Other	OT</template>
+</body></html>
