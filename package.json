@@ -1,5 +1,6 @@
 {
   "name": "applyonce",
+  "license": "MIT",
   "description": "留学网申自动填表助手:一份档案,多所学校网申一键预填",
   "private": true,
   "version": "0.1.0",

@@ -140,6 +140,32 @@ e2e/                 end-to-end tests
 - Claude.ai or ChatGPT subscription logins cannot be used by third-party extensions; use an API key, a gateway, or copy & paste mode.
 - File-upload fields and forms inside iframes are not handled. Open a dialog before scanning it.
 
+## Roadmap
+
+ApplyOnce started with graduate school applications. The next goal is **general job applications**.
+
+- [ ] Job application systems: Workday, Greenhouse, Lever, SuccessFactors, iCIMS, Taleo and similar applicant tracking systems
+- [ ] Job-specific profile items: work authorization and visa status, notice period, salary expectations, EEO and voluntary self-identification questions (always left for you)
+- [ ] Multi-page flows: carry context across steps and resume where you left off
+- [ ] Tailored answers: draft "Why this company?" style answers from the job description plus your own materials
+- [ ] File upload fields: attach your resume or transcript to upload inputs, with your confirmation
+- [ ] More graduate admissions systems: CollegeNET, Liaison (CAS), ApplyWeb, and more Slate deployments
+- [ ] Optional sync between devices, still without an ApplyOnce server holding your data
+
+## Contributing
+
+Contributions and collaborators are welcome, especially:
+
+- **Page structures** from application systems you use. Capture the form structure with every filled-in value removed (see `fixtures/captures/` and `scripts/expand-captures.mjs`) and open a pull request with a test.
+- **Rules** for fields that are recognized wrongly, with a failing test that shows the case.
+- **Translations** of the interface beyond English and Chinese.
+
+Open an issue to discuss larger changes before starting. Please never include real personal data, API keys or tokens in issues, fixtures or pull requests.
+
+## License
+
+[MIT](LICENSE)
+
 ## Disclaimer
 
 ApplyOnce is an independent project and is not affiliated with or endorsed by any university, Technolution (Slate), Anthropic or OpenAI. You are responsible for checking everything before you submit an application.

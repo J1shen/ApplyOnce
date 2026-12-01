@@ -140,6 +140,32 @@ e2e/                 端到端测试
 - Claude.ai、ChatGPT 的订阅登录不能给第三方插件用;请用 API key、网关或复制粘贴方式。
 - 不处理文件上传字段和 iframe 里的表单。弹窗要先打开再扫描。
 
+## 路线图
+
+ApplyOnce 从研究生网申起步,下一步目标是**通用求职申请**。
+
+- [ ] 求职系统:Workday、Greenhouse、Lever、SuccessFactors、iCIMS、Taleo 等招聘系统
+- [ ] 求职特有的档案项:工作许可和签证状态、离职通知期、期望薪资;EEO 和自愿身份调查类问题(一律留给你本人)
+- [ ] 多页流程:跨步骤保留上下文,中断后接着填
+- [ ] 针对岗位的回答:根据职位描述和你自己的资料起草 "Why this company?" 一类的回答
+- [ ] 文件上传字段:经你确认后把简历、成绩单放进上传框
+- [ ] 更多研究生申请系统:CollegeNET、Liaison(CAS)、ApplyWeb,以及更多学校的 Slate
+- [ ] 可选的多设备同步,同样不经过保存你数据的 ApplyOnce 服务器
+
+## 参与贡献
+
+欢迎贡献和合作,尤其是:
+
+- **网申系统的页面结构**:抓取表单结构并去掉所有填写过的值(参考 `fixtures/captures/` 和 `scripts/expand-captures.mjs`),连同测试一起提 pull request。
+- **识别规则**:对认错的字段补规则,并附上能复现问题的测试。
+- **界面翻译**:英文、中文以外的语言。
+
+较大的改动请先开 issue 讨论。issue、测试数据和 pull request 里请不要包含真实的个人信息、API key 或 token。
+
+## 许可证
+
+[MIT](LICENSE)
+
 ## 免责声明
 
 ApplyOnce 是独立项目,与任何大学、Technolution(Slate)、Anthropic 或 OpenAI 均无关联,也未获其认可。提交申请前请自行核对所有内容。
