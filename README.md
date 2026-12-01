@@ -1,132 +1,145 @@
-# ApplyOnce 网申助手(原型)
+# ApplyOnce
 
-一份档案,多所学校网申一键预填。Chrome 侧边栏插件,资料只存在本机,提交永远由你自己点。
+**English** | [简体中文](README.zh-CN.md)
 
-## 能做什么
+ApplyOnce is a Chrome extension that fills graduate school application forms from a single profile kept on your own computer. It recognizes the fields on an application page, maps them to your profile, shows you a preview, and fills the ones you approve. **It never clicks submit, save, next or pay. You always do that yourself.**
 
-- **界面语言**:默认英文,侧边栏右上角点「EN / 中文」切换,设置页也能改。AI 写的说明(识别原因、草稿依据、提取提醒)跟着界面语言走。
-- **档案**:个人信息、地址、教育经历、标化成绩、工作/科研经历、推荐人、紧急联系人、自定义字段。
-- **上传资料自动填档案**:在「档案」页顶部上传简历、成绩单、托福/雅思/GRE 成绩(PDF 或截图)、证书、文书草稿,支持 PDF、图片(JPG/PNG)、Word(.docx)、TXT、Markdown 和 zip 压缩包(会跳过 `__MACOSX`、`.DS_Store`)。一次上传的文件一起交给 AI 提取:简历和官方文件冲突时以成绩单、成绩报告、护照为准;GPA 和排名可以从成绩单补;证件号码永远不提取。结果只补档案里空着的项,同一段学历会合并(比如成绩单给简历里的本科补上 GPA),检查后点「保存档案」。AI 还会识别每个文件的类型,并提醒要你核对的地方(成绩单没写累计 GPA、日期冲突等)。
-- **空白模板**:`templates/ApplyOnce-template.zip`,插件「档案」页上传按钮下面也能点「下载空白模板」。里面是 `profile.md`(档案各项,英文填写,带中文提示)和 `essay-notes.md`(写文书用的要点,可以写中文)。填好后把简历、成绩单、成绩报告放进同一个文件夹,整个压缩上传。没填的留空就行,空白模板不会提取出任何信息。
-- **网关忙时**:提取资料时所有文件只发一次(以前是发两遍),遇到 429 只重试一次。失败后可以点「改用复制粘贴提取这些文件」,用 Claude.ai / ChatGPT 订阅提取,不改设置。
-- **设置自检**:保存时自动去掉从 .env 多复制的「变量名=」、引号、空格,以及地址末尾的 `/v1`;选错接口类型(比如在「Anthropic 官方 API key」里填了 OpenAI 的 key)会马上提示。「复制诊断信息」会复制一份不含 key 的设置摘要(key 只给指纹),方便发给别人帮你看。
-- **推荐信**:上传推荐信(有副本的话)会提取推荐人的姓名、头衔、单位、邮箱、电话,以及信里写的关系和认识年限;档案里已有同一位推荐人的话只补空白。推荐信一般是保密的,默认不随「AI 建议」发送。
-- **测试资料**:`fixtures/sample-applicant-pack.zip` 是一套虚构申请人的资料(简历式 PDF、成绩单、推荐信、托福成绩截图、笔记),所有信息都是编的,成绩单和成绩截图都标了 SAMPLE。`node scripts/make-sample-doc.mjs` 可以重新生成。
-- **填表**:在学校网申页面点「扫描本页」,插件识别字段并对到档案,预览里可以改值、改映射,确认后「填入已勾选」。页面上绿框是已填,黄框是把握不大,红框需要你处理。
-- **问答题草稿**:上传的资料里,勾了「写问答用」的(简历、成绩单、文书草稿等;证件和考试成绩默认不勾)会用来写问答,再写几条要点(可以用中文)。成绩单里的课程名和成绩也能用上,比如 "relevant coursework" 这类题。填表页上没填的文本题和问答题旁边有「AI 建议」,AI 只根据这些资料和档案起草,遵守页面上的字数或字符上限;资料里没有的留成 `[add: …]` 占位符,并列出要你补的内容。草稿显示在侧边栏里,改完点「填入页面」,页面上标黄框。
-- **交互修改草稿**:可以直接在草稿框里改,也可以在下面告诉 AI 怎么改(「第二段多写实习」),或者直接补充信息(「项目是 MSc Data Science」),AI 会把对应的占位符换掉,你手动改过的地方保留。还有「更简洁」「更具体」「更正式」「多讲科研」快捷按钮,超出字数时多一个「缩到上限内」。点「待补」里的某一项会把它带到输入框里方便补充。每次改写都存成一版,可以切回之前的版本。勾选「记进补充说明」后,你补充的信息会存进资料库,别的问题也能用。
-- **不会做的事**:不点提交、保存、下一步、付款;不填护照号、SSN、银行卡;问答题不会自动填,只在你点「AI 建议」后起草,由你修改后填入。
-- **进度**:每所学校的截止日期、状态、待办清单。
-- **记忆**:AI 识别结果和你的手动修正按网站记住,同一页面下次不再调用 AI。
+> Status: working prototype. Field recognition is calibrated against the real NUS GDA3 (Slate) application pages; see [Limitations](#limitations).
 
-## 支持的网申系统
+## Features
 
-| 学校 / 系统 | 地址 | 底层 | 状态 |
+### Fill application forms
+- **Scan, preview, fill.** Click *Scan this page* in the side panel. Each field is matched to a profile item with a confidence level; you can edit any value or change the mapping before clicking *Fill selected*.
+- **On-page highlights.** Green: filled. Yellow: low confidence, or needs a manual step (for example picking a school from a suggestion list). Red: needs you (identity numbers, consent boxes, unmatched required fields).
+- **Rules first, AI as fallback.** Rules handle common fields offline and for free; only unrecognized fields go to the AI, which may only pick values that already exist in your profile.
+- **Per-site memory.** AI results and your manual corrections are remembered per website, so the same page does not call the AI again.
+- **Dialog-based lists.** On systems that add entries one at a time ("Add Referee", "Add Institution"), ApplyOnce works out which profile entry the open dialog is for and skips entries already listed on the page.
+- **Dependent fields.** If filling a field reveals new questions or changes another dropdown's options (for example a region list that depends on the country), it tells you to scan again.
+
+### Build your profile from documents
+- **Upload once, fill automatically.** In the Profile tab, click *Upload files to fill your profile* and add a resume, transcripts, test score reports (PDF or screenshot), certificates, recommendation letters or essay drafts. PDF, JPG/PNG, Word (`.docx`), TXT, Markdown and **zip archives** are accepted.
+- **Cross-document extraction.** All files from one upload are read together. Official documents (transcript, score report, passport) win over a resume when they disagree; GPA and class rank can come from a transcript; referee details from a recommendation letter.
+- **Merges into blanks only.** Existing profile values are never overwritten. The same degree from two documents is merged rather than duplicated. You review and click *Save profile*.
+- **Document types and notes.** Each file is classified (resume, transcript, test report, recommendation letter, and so on), and the AI lists anything you should check, such as a missing cumulative GPA or overlapping dates.
+- **Blank template.** Download `ApplyOnce-template.zip` from the Profile tab (also in [`templates/`](templates/)), fill in `profile.md` and `essay-notes.md`, add your documents to the folder, zip it and upload.
+
+### Draft essay and short-answer questions
+- **Grounded drafts.** For an unfilled text or essay question, *AI suggestion* drafts an answer from your own documents, profile and notes, within the word or character limit stated on the page. Anything the materials do not support becomes a placeholder such as `[add: why this programme]`, and the missing facts are listed below the draft.
+- **Interactive revision.** Edit the draft directly, ask for changes ("more on the internship"), or supply facts ("the programme is MSc Data Science") and the matching placeholders are filled. Quick actions: *More concise*, *More specific*, *More formal*, *More on research*, *Fit the limit*. Every revision is kept as a version you can go back to.
+- **Transcript-aware.** Course names and grades on an uploaded transcript can be used for questions such as "relevant coursework".
+
+### Track applications
+Deadlines, status and a to-do list per school. Questions that need your own writing can be added to the to-do list in one click.
+
+### Interface
+English by default, with a Chinese switch (*EN / 中文*) in the side panel. AI-written explanations follow the interface language.
+
+## Supported application systems
+
+| School / system | URL | Platform | Status |
 |---|---|---|---|
-| NUS 研究生(GDA3) | `gradapp.nus.edu.sg/apply` | Slate | 个人信息页、紧急联系人、本科学历、推荐人四处按真实页面结构测试;工作经历页没取到 |
-| NTU 研究生(新系统) | `gradadmissions.ntu.edu.sg/apply` | Slate | 同一套 Slate 规则;字段未单独核对 |
-| NTU 授课型硕士(COAL) | `apps.ntu.edu.sg/COAL` | OutSystems(React) | 只走通用规则,未验证 |
-| 其他美国院校的 Slate 网申 | 各校 `/apply` | Slate | 同上 |
+| NUS graduate admissions (GDA3) | `gradapp.nus.edu.sg/apply` | Slate | Personal particulars, next of kin, undergraduate education and referee dialogs tested against the real page structure |
+| NTU graduate admissions | `gradadmissions.ntu.edu.sg/apply` | Slate | Same Slate rules; fields not checked individually |
+| NTU coursework master's (COAL) | `apps.ntu.edu.sg/COAL` | OutSystems | Generic rules only; not verified |
+| Other Slate applications | `<school>/apply` | Slate | Generic Slate rules |
+| Other web forms | | | Generic rules plus AI fallback |
 
-针对 NUS/NTU 做的处理:
+Slate-specific handling includes Slate's standard field IDs (`data-export`, for example `sys:school:gpa`), Singapore-specific fields (salutation, name as in passport, race, next of kin), `+country-number` phone formats, day-first dates on `.sg`/`.uk` sites, searchable school-name fields, and conditional questions.
 
-- **新加坡特有字段**:Salutation、按护照/NRIC 填写的姓名(姓大写在前)、Race、Religion、Marital status、LinkedIn、紧急联系人(Next of Kin)。NRIC、FIN、护照号仍然永远不填。
-- **弹窗式添加**:教育、工作、推荐人、紧急联系人都是点 "Add …" 打开弹窗一条条加。插件会看页面上已经列出的条目,自动挑档案里还没加的那条;本科弹窗优先选本科学历。侧边栏顶部可以手动改成别的条目。弹窗里的映射记忆不绑定条目,下次加另一条时照样能用。
-- **格式**:要求 "+国家码-号码" 的电话写成 `+86-13800000000`;多行的 Street 框合并地址两行;`.sg`、`.uk` 等网站上没有格式提示的日期按 日/月/年 填。
-- **跟着国家变的省份下拉**:Slate 的 Region 选项要等国家选好才更新。第一次填完会提示「重新扫描」,再扫一次就能补上省份。
-- **默认值**:Slate 的国家下拉默认选着 Singapore,插件会照档案改掉(下拉和单选上已有的值视为默认值;文本框里已有的内容不动)。
-- **Slate 字段标识**:Slate 每个字段都带 `data-export`,`sys:` 开头的是 Slate 自带字段,各校通用(如 `sys:school:gpa` 是 GPA,`sys:app:reference:email` 是推荐人邮箱)。标签写成 "Marks Received"、"Full Marks" 这种也能认出来。
-- **选了某个选项才出现的题**:例如选 Foreigner 后才出现 Nationality。填完后插件会数一下页面上多出的字段,有的话提示「重新扫描」。
-- **学校名搜索框**:学校名要从下拉建议里选中,背后还有一个隐藏的编号。插件填入文字后标黄框,并提示你在页面上点选一项。
-- **不会误填**:"Alternate Personal Email Address"(必填)不拿主邮箱凑;"Dual Citizenship" 不填;"UG College" 是下属学院,不重复填学校名;排名 "5/120" 拆成名次和总人数两个框。
+## How it works
 
-真实页面结构取自 NUS GDA3 网申页面(2026-11),存在 `fixtures/captures/`。取的时候去掉了脚本和所有填写过的值,内部编号换成了短 ID。学位名称、专业这类几百项的长列表只留了一部分。`node scripts/expand-captures.mjs` 会把它们展开成 `fixtures/nus-real-*.html`。
+1. **Scan.** A content script, injected only when you click *Scan this page*, reads every visible, enabled field with its label, section, options and help text.
+2. **Map.** Rules match fields using section context (a "First Name" under *Referee* belongs to the referee), label keywords, `autocomplete` attributes and platform field IDs. Dates and dropdown options are formatted and matched locally.
+3. **AI fallback (optional).** Fields the rules cannot place are sent to the model together with your non-empty profile items. The model can only choose an existing profile path; every answer is validated locally, and invalid paths or options are discarded.
+4. **Fill.** Values are written with native setters and `input`/`change`/`blur` events so the page's own scripts react, then highlighted.
 
-## 识别是怎么做的
+## Installation
 
-1. **规则**(免费、不联网):按区块标题判断上下文(推荐人区块里的 First Name 是推荐人的),再按标签关键词、`autocomplete` 属性对到档案项。日期格式、下拉选项(如 "China" 对 "China, People's Republic of")在本地处理。
-2. **AI 兜底**(可选):规则认不出的字段交给 Claude。它只能从档案里已有的项里选,不能自己编值;返回结果在本地逐条校验,档案里不存在的路径、下拉里不存在的选项都会被丢掉。
-
-## 安装到 Chrome
-
-1. 构建:`npm run build`,产物在 `.output/chrome-mv3`。
-2. Chrome 地址栏打开 `chrome://extensions`,打开右上角「开发者模式」。
-3. 点「加载已解压的扩展程序」,选择 `.output/chrome-mv3` 文件夹。
-4. 在工具栏的拼图图标里把 ApplyOnce 固定出来,点它打开侧边栏。
-
-插件是从这个文件夹加载的,文件夹删了插件就失效,所以要放在一个长期保留的位置。
-
-## 配置 AI(可选)
-
-在侧边栏「设置」里:
-
-- **官方 API key**:选「Anthropic 官方 API key」,接口地址留空,填 key。
-- **兼容 Anthropic API 的网关**:选「网关 token」,把网关地址(相当于 `ANTHROPIC_BASE_URL`)填进「接口地址」,token(相当于 `ANTHROPIC_AUTH_TOKEN`)填进「Token」。点「保存并测试连接」。
-- **OpenAI API key(GPT)**:选「OpenAI API key(GPT)」,接口地址留空(或填兼容 Responses API 的转发地址),填 key,模型默认 GPT-5,可以换成 GPT-5 mini 或手动填别的模型名。PDF 和图片照样能发,结构化输出用 json_schema 严格模式。
-- 「保存并测试连接」最多等 60 秒、不重试(网关的上游账号忙时要 50 秒左右才回 429),网关或接口忙(429)时会直接显示接口原话。平时用 AI 的请求仍会自动重试两次。
-- **网关上的其他模型(DeepSeek 等)**:选「网关 token」后,模型里可以选「DeepSeek V4.1 Flash」(`deepseek-v4.1-flash`),或在「其他」里手动填网关支持的模型名,和 `claude --model xxx` 一样按 model 参数转发。非 Claude 模型按「只认文字」处理:PDF 在本机用 pdf.js 取出文字再发(扫描件没有文字层,会跳过),图片跳过并在提取后提示,可以点「改用复制粘贴提取这些文件」;JSON 格式写进提示、宽松解析,不合格自动再要一次。
-- **没有 API key:复制粘贴**:选「不用 API:复制粘贴到 Claude.ai 或 ChatGPT」,用你自己的订阅。需要 AI 时会弹出对话框:
-  1. 点「复制提示」。
-  2. 打开 Claude.ai 或 ChatGPT 新建对话粘贴发送。资料里有 PDF 或图片时,对话框会列出要一起拖进对话的文件,可以「另存一份」。
-  3. 把完整回复贴回对话框。回复带 ```json 代码块、前后有说明文字都没关系,漏掉的空字段会自动补上;格式不对会提示哪里不对。
-
-  三个用 AI 的地方都支持:上传资料提取档案、问答草稿和改写、识别规则认不出的字段。为了少来回几次:
-  - **扫描页面只用规则**:剩下的字段在填表页点「让 Claude / ChatGPT 识别(复制粘贴)」,结果按网站记住,同一页面下次不用再问。
-  - **提取档案只贴一次**:推荐人、紧急联系人和其他信息一起要。
-  - **超字数不自动缩写**:草稿超出字数时标红,你可以点「缩到上限内」。
-
-默认模型是 Claude Opus 5.5,可以在设置里换成 Sonnet 5.5 或 Haiku 5.5。不想让资料出本机,就勾「仅规则模式」。
-
-## 开发
-
-需要 Node.js 24 或更新版本。第一次先装依赖:
+Requires Node.js 24 or later.
 
 ```bash
 npm install
+npm run build
 ```
 
+1. Open `chrome://extensions` and turn on **Developer mode**.
+2. Click **Load unpacked** and select the `.output/chrome-mv3` folder.
+3. Pin ApplyOnce from the extensions menu and click its icon to open the side panel.
+
+Chrome loads the extension from that folder, so keep it somewhere permanent. After rebuilding, click the extension's reload button.
+
+## AI configuration (optional)
+
+Open **Settings** in the side panel and choose a provider:
+
+| Provider | What to enter | Notes |
+|---|---|---|
+| Anthropic API key | Your key; leave the API address empty | Default model: Claude Opus 5.5 (Sonnet 5.5 and Haiku 5.5 available) |
+| Gateway token | Gateway address and token (the equivalents of `ANTHROPIC_BASE_URL` and `ANTHROPIC_AUTH_TOKEN`) | Any gateway compatible with the Anthropic API. Non-Claude models the gateway offers (for example `deepseek-v4.1-flash`) also work: PDFs are converted to text locally with pdf.js and images are skipped |
+| OpenAI API key | Your key; API address optional | Uses the Responses API with strict JSON schema output. Default model: GPT-5 |
+| Copy & paste | Nothing | No API key needed. ApplyOnce gives you a prompt to paste into Claude.ai or ChatGPT and validates the reply you paste back |
+| Rules only | Nothing | Nothing leaves your computer |
+
+*Save and test connection* waits at most 60 seconds and shows the server's own message if the API or gateway is busy. Settings are checked as you type (for example an OpenAI key entered as an Anthropic key), common paste mistakes are fixed on save, and *Copy diagnostics* produces a summary without the key for troubleshooting.
+
+## Privacy and safety
+
+- Your profile, documents, settings and tracker are stored only in your browser (`chrome.storage.local`). There is no ApplyOnce server.
+- With AI enabled, data goes only to the provider you configure: unrecognized field descriptions and non-empty profile items when mapping; your documents when extracting a profile; documents marked *For drafts* when drafting an answer. ID documents, test score reports and recommendation letters are not used for drafts by default.
+- Passport, national ID, visa, bank and similar numbers are never extracted from documents and never filled in.
+- ApplyOnce never clicks submit, save, next, payment or "send to recommender" buttons.
+- Essay drafts are starting points. Rewrite them in your own words, and check each school's policy on AI-assisted writing.
+
+## Development
+
 ```bash
-npm run dev          # 开发模式,自动打开带插件的 Chromium
-npm run build        # 生产构建
-npm run compile      # 类型检查
-npm test             # 单元测试(规则、格式、选项匹配、映射引擎、填充)
-npm run test:e2e     # 端到端测试:独立 Chromium + 本地假 AI 接口
+npm run dev          # development build with a Chromium instance that has the extension loaded
+npm run build        # production build to .output/chrome-mv3
+npm run compile      # type check
+npm test             # unit tests (Vitest)
+npm run test:e2e     # build, then end-to-end tests in Chromium with a local mock AI server (Playwright)
 ```
 
-真实 AI 接口测试默认跳过,会产生少量费用:
+Live API tests are skipped by default and incur a small cost:
 
 ```bash
+APPLYONCE_LIVE=1 ANTHROPIC_API_KEY=... npx vitest run tests/live
 APPLYONCE_LIVE=1 ANTHROPIC_BASE_URL=... ANTHROPIC_AUTH_TOKEN=... npx vitest run tests/live
-# 或者用官方 key:APPLYONCE_LIVE=1 ANTHROPIC_API_KEY=... npx vitest run tests/live
 ```
 
-## 目录
+Test data is entirely fictional. `fixtures/sample-applicant-pack.zip` is a sample applicant's documents (resume, transcript, recommendation letter, TOEFL screenshot, notes; regenerate with `node scripts/make-sample-doc.mjs`). `fixtures/captures/` holds the structure of real NUS GDA3 pages with all filled-in values removed (expand with `node scripts/expand-captures.mjs`).
+
+### Project structure
 
 ```
 entrypoints/
-  background.ts        点图标打开侧边栏
-  content.ts           页面脚本:只在点「扫描本页」时注入
-  sidepanel/           侧边栏界面(填表 / 档案 / 进度 / 设置)
+  background.ts      opens the side panel from the toolbar icon
+  content.ts         page script, injected only on "Scan this page"
+  sidepanel/         side panel UI: Fill, Profile, Tracker, Settings
 src/
-  scanner/             扫描页面字段、标签、区块
-  filler/              写值、触发事件、高亮
-  mapping/             规则、日期格式、选项匹配、映射引擎、AI 兜底
-  profile/             档案结构、简历导入
-  llm/                 Claude API 客户端(官方 key 或网关 token)、问答题草稿
-  materials.ts         申请资料库
-  tracker/             申请进度
-fixtures/              测试用表单页面和虚构简历;captures/ 是真实 NUS 页面结构,nus-real-*.html 由它展开
-scripts/               生成测试简历 PDF、展开真实页面结构
-tests/                 单元测试;tests/live 是真实接口测试
-e2e/                   端到端测试
+  scanner/           field, label and section detection
+  filler/            writing values, events, highlights
+  mapping/           rules, formats, option matching, mapping engine, AI fallback
+  profile/           profile schema, document extraction and merging
+  llm/               Anthropic, OpenAI, text-only and copy & paste providers; essay drafts
+  materials.ts       document library (zip, Word, images, PDF)
+  pdfText.ts         local PDF text extraction
+  tracker/           application tracker
+templates/           blank profile template
+fixtures/            test pages and fictional sample documents
+tests/               unit tests (tests/live: live API tests)
+e2e/                 end-to-end tests
 ```
 
-## 已知限制
+## Limitations
 
-- **识别是在真实页面结构上测的,填写还没在真实网申页面上跑过。** 测试用的是从 NUS 页面取下来的 HTML,页面自己的脚本(选国家后换省份列表、条件题显示)不在里面,是在测试里模拟的。NTU 的页面没有取过。
-- **档案里没有的项会留给你**:新加坡居民身份、是否 NUS 校友、本科授课语言、全日制/非全日制、校区、资助来源、学科大类勾选、母语水平自评。AI 也不会替你编。
-- **学校名要手动点选**:插件只能写入文字,下拉建议得你在页面上点一下,否则学校可能不算选中。
-- **问答草稿只是起点**:请改成你自己的话。有的学校要求申明是否用了 AI 写作,提交前看一下各校规定。资料库单个文件 10MB、图片 5MB、总共 20MB 以内;旧版 Word(.doc)和 iPhone 的 HEIC 照片要先转格式;Word 文件只取文字,里面的图片和排版不会发给 AI。上传资料时、点「AI 建议」时,资料、档案和补充说明会发给你配置的 AI 接口。
-- **不能直接用 Claude.ai / ChatGPT 账号登录**:订阅的登录凭证不能给第三方插件用。没有 API key 时用「复制粘贴」方式,每次用 AI 要手动来回贴一次。
-- 不处理网申页面上的文件上传和 iframe 里的表单。弹窗要先点开再扫描。
-- 工具栏图标打开侧边栏这一步没有自动化测试,侧边栏页面本身的流程有。
+- Field recognition is tested on captured page structures; the pages' own scripts (dependent dropdowns, conditional questions) are simulated in tests. NTU pages have not been captured.
+- Items with no basis in your documents are left for you: residency status, alumni status, language of instruction, study mode, campus, funding source, discipline checkboxes, language self-ratings.
+- Searchable school-name fields need you to click a suggestion after filling.
+- Document library limits: 10 MB per file, 5 MB per image, 20 MB in total. Legacy `.doc` and HEIC photos must be converted first; for Word files only the text is used.
+- Claude.ai or ChatGPT subscription logins cannot be used by third-party extensions; use an API key, a gateway, or copy & paste mode.
+- File-upload fields and forms inside iframes are not handled. Open a dialog before scanning it.
+
+## Disclaimer
+
+ApplyOnce is an independent project and is not affiliated with or endorsed by any university, Technolution (Slate), Anthropic or OpenAI. You are responsible for checking everything before you submit an application.
