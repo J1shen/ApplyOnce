@@ -6,6 +6,20 @@ ApplyOnce 是一个 Chrome 插件:你在本机维护一份申请档案,打开学
 
 > 状态:可用原型。字段识别已按 NUS GDA3(Slate)真实网申页面结构校准,详见[已知限制](#已知限制)。
 
+## 路线图
+
+ApplyOnce 从研究生网申起步,下一步目标是**通用求职申请**。
+
+- [ ] 求职系统:Workday、Greenhouse、Lever、SuccessFactors、iCIMS、Taleo 等招聘系统
+- [ ] 求职特有的档案项:工作许可和签证状态、离职通知期、期望薪资;EEO 和自愿身份调查类问题(一律留给你本人)
+- [ ] 多页流程:跨步骤保留上下文,中断后接着填
+- [ ] 针对岗位的回答:根据职位描述和你自己的资料起草 "Why this company?" 一类的回答
+- [ ] 文件上传字段:经你确认后把简历、成绩单放进上传框
+- [ ] 更多研究生申请系统:CollegeNET、Liaison(CAS)、ApplyWeb,以及更多学校的 Slate
+- [ ] 可选的多设备同步,同样不经过保存你数据的 ApplyOnce 服务器
+
+> **欢迎合作。** 想一起把 ApplyOnce 做到求职申请、给更多网申系统加支持,或者只是在自己的申请里试用,欢迎[开 issue](https://github.com/J1shen/ApplyOnce/issues),或看[参与贡献](#参与贡献)。
+
 ## 功能
 
 ### 填写网申表格
@@ -139,18 +153,6 @@ e2e/                 端到端测试
 - 资料库限制:单个文件 10 MB、单张图片 5 MB、总共 20 MB。旧版 `.doc` 和 HEIC 照片要先转格式;Word 文件只取文字。
 - Claude.ai、ChatGPT 的订阅登录不能给第三方插件用;请用 API key、网关或复制粘贴方式。
 - 不处理文件上传字段和 iframe 里的表单。弹窗要先打开再扫描。
-
-## 路线图
-
-ApplyOnce 从研究生网申起步,下一步目标是**通用求职申请**。
-
-- [ ] 求职系统:Workday、Greenhouse、Lever、SuccessFactors、iCIMS、Taleo 等招聘系统
-- [ ] 求职特有的档案项:工作许可和签证状态、离职通知期、期望薪资;EEO 和自愿身份调查类问题(一律留给你本人)
-- [ ] 多页流程:跨步骤保留上下文,中断后接着填
-- [ ] 针对岗位的回答:根据职位描述和你自己的资料起草 "Why this company?" 一类的回答
-- [ ] 文件上传字段:经你确认后把简历、成绩单放进上传框
-- [ ] 更多研究生申请系统:CollegeNET、Liaison(CAS)、ApplyWeb,以及更多学校的 Slate
-- [ ] 可选的多设备同步,同样不经过保存你数据的 ApplyOnce 服务器
 
 ## 参与贡献
 
