@@ -1,24 +1,27 @@
-# ApplyOnce
+# ApplyOnce — autofill for university applications
 
 **English** | [简体中文](README.zh-CN.md)
 
-ApplyOnce is a Chrome extension that fills graduate school application forms from a single profile kept on your own computer. It recognizes the fields on an application page, maps them to your profile, shows you a preview, and fills the ones you approve. **It never clicks submit, save, next or pay. You always do that yourself.**
+ApplyOnce is a Chrome extension built for **university admissions**. You keep one application profile on your own computer; on a school's application portal, ApplyOnce recognizes the fields, maps them to your profile, shows you a preview, and fills the ones you approve. It also builds that profile from your transcripts, test score reports, resume and recommendation letters, and drafts the short-answer questions from your own materials. **It never clicks submit, save, next or pay. You always do that yourself.**
 
-> Status: working prototype. Field recognition is calibrated against the real NUS GDA3 (Slate) application pages; see [Limitations](#limitations).
+> **Not a job-application tool.** Several other projects share the name "ApplyOnce"; as far as we know they all target job applications (Workday, Greenhouse, LinkedIn and similar). This project is unrelated to them. It is designed around what university applications need: admissions portals such as Slate, education history with GPA and class rank, standardized tests (TOEFL, IELTS, GRE), referees, programme choices, and essay questions with word limits.
+
+> Status: working prototype for graduate admissions. Field recognition is calibrated against the real NUS GDA3 (Slate) application pages; see [Limitations](#limitations).
 
 ## Roadmap
 
-ApplyOnce started with graduate school applications. The next goal is **general job applications**.
+The focus is university applications: covering more admissions systems and more of each application.
 
-- [ ] Job application systems: Workday, Greenhouse, Lever, SuccessFactors, iCIMS, Taleo and similar applicant tracking systems
-- [ ] Job-specific profile items: work authorization and visa status, notice period, salary expectations, EEO and voluntary self-identification questions (always left for you)
-- [ ] Multi-page flows: carry context across steps and resume where you left off
-- [ ] Tailored answers: draft "Why this company?" style answers from the job description plus your own materials
-- [ ] File upload fields: attach your resume or transcript to upload inputs, with your confirmation
 - [ ] More graduate admissions systems: CollegeNET, Liaison (CAS), ApplyWeb, and more Slate deployments
+- [ ] Undergraduate applications: Common App, UCAS and school-specific portals
+- [ ] Multi-page applications: carry context across sections and resume where you left off
+- [ ] File upload fields: attach your transcript, CV or score report to upload inputs, with your confirmation
+- [ ] Programme-specific answers: draft "Why this programme?" answers from the programme page plus your own materials
+- [ ] Referee tracking: which recommenders have been invited and which letters have arrived, per school
 - [ ] Optional sync between devices, still without an ApplyOnce server holding your data
+- [ ] Later, possibly: job application systems (Workday, Greenhouse, Lever), reusing the same profile, scanner and safety rules
 
-> **Collaborators welcome.** If you want to help bring ApplyOnce to job applications, add support for another application system, or just try it on your own applications, [open an issue](https://github.com/J1shen/ApplyOnce/issues) or see [Contributing](#contributing).
+> **Collaborators welcome.** If you want to add support for your university's application system, share the structure of a portal you are applying through, or just try it on your own applications, [open an issue](https://github.com/J1shen/ApplyOnce/issues) or see [Contributing](#contributing).
 
 ## Features
 
