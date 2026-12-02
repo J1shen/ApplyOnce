@@ -237,30 +237,35 @@ export default function MaterialsPanel({ onExtracted }: { onExtracted: (p: Profi
       {m.files.length > 0 && (
         <ul className="divide-y divide-slate-100 rounded border border-slate-200 text-[12px] dark:divide-slate-700 dark:border-slate-700" data-testid="materials-list">
           {m.files.map((f) => (
-            <li key={f.id} className="flex items-center gap-2 px-2 py-1.5">
-              <span className="min-w-0 flex-1 truncate" title={f.name}>
-                {f.name}
-              </span>
-              {f.docType && <Badge tone={f.docType === 'identity' ? 'red' : 'blue'}>{docTypeLabels()[f.docType]}</Badge>}
-              <span className="shrink-0 text-[11px] text-slate-400">{formatBytes(f.size)}</span>
-              <label className="flex shrink-0 items-center gap-0.5 text-[11px] text-slate-500" title={tr('Send this file along when you click "AI suggestion" for a question', '点「AI 建议」写问答时带上这份资料')}>
-                <input
-                  type="checkbox"
-                  aria-label={tr(`Use ${f.name} for drafts`, `${f.name} 写问答时用`)}
-                  checked={f.forDrafts ?? (f.docType ? defaultForDrafts(f.docType) : true)}
-                  onChange={(e) => commit({ ...m, files: m.files.map((x) => (x.id === f.id ? { ...x, forDrafts: e.target.checked } : x)) })}
-                />
-                {tr('For drafts', '写问答用')}
-              </label>
-              <button className="shrink-0 text-[11px] text-blue-600 hover:underline disabled:opacity-50" disabled={busy} onClick={() => reextract(f)}>
-                {tr('Extract', '提取')}
-              </button>
-              <button
-                className="shrink-0 text-[11px] text-red-600 hover:underline"
-                onClick={() => commit({ ...m, files: m.files.filter((x) => x.id !== f.id) })}
-              >
-                {tr('Delete', '删除')}
-              </button>
+            <li key={f.id} className="space-y-1 px-2 py-1.5">
+              <div className="flex items-center gap-2">
+                <span className="min-w-0 flex-1 truncate" title={f.name}>
+                  {f.name}
+                </span>
+                <span className="shrink-0 text-[11px] text-slate-400">{formatBytes(f.size)}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                {f.docType && <Badge tone={f.docType === 'identity' ? 'red' : 'blue'}>{docTypeLabels()[f.docType]}</Badge>}
+                <span className="flex-1" />
+                <label className="flex shrink-0 items-center gap-0.5 text-[11px] text-slate-500" title={tr('Send this file along when you click "AI suggestion" for a question', '点「AI 建议」写问答时带上这份资料')}>
+                  <input
+                    type="checkbox"
+                    aria-label={tr(`Use ${f.name} for drafts`, `${f.name} 写问答时用`)}
+                    checked={f.forDrafts ?? (f.docType ? defaultForDrafts(f.docType) : true)}
+                    onChange={(e) => commit({ ...m, files: m.files.map((x) => (x.id === f.id ? { ...x, forDrafts: e.target.checked } : x)) })}
+                  />
+                  {tr('For drafts', '写问答用')}
+                </label>
+                <button className="shrink-0 text-[11px] text-blue-600 hover:underline disabled:opacity-50" disabled={busy} onClick={() => reextract(f)}>
+                  {tr('Extract', '提取')}
+                </button>
+                <button
+                  className="shrink-0 text-[11px] text-red-600 hover:underline"
+                  onClick={() => commit({ ...m, files: m.files.filter((x) => x.id !== f.id) })}
+                >
+                  {tr('Delete', '删除')}
+                </button>
+              </div>
             </li>
           ))}
         </ul>

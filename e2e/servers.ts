@@ -152,7 +152,7 @@ export async function mockAnthropic() {
           ],
           tests: [{ test: 'toefl', total: '105', reading: '28', listening: '27', speaking: '24', writing: '26', verbal: '', quant: '', date: '2024-09-21', registrationNumber: '' }],
           experience: [],
-          documents: titles.map((title) => ({ title, type: /toefl/i.test(title) ? 'test_report' : /transcript/i.test(title) ? 'transcript' : /recommendation/i.test(title) ? 'recommendation' : 'resume' })),
+          documents: titles.map((title) => ({ title, type: /toefl/i.test(title) ? 'test_report' : /transcript/i.test(title) ? 'transcript' : /recommendation/i.test(title) ? 'recommendation' : /notes/i.test(title) ? 'essay' : 'resume' })),
           notes: [],
         });
         return;

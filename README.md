@@ -4,6 +4,9 @@
 
 ApplyOnce is a Chrome extension built for **university admissions**. You keep one application profile on your own computer; on a school's application portal, ApplyOnce recognizes the fields, maps them to your profile, shows you a preview, and fills the ones you approve. It also builds that profile from your transcripts, test score reports, resume and recommendation letters, and drafts the short-answer questions from your own materials. **It never clicks submit, save, next or pay. You always do that yourself.**
 
+![ApplyOnce filling the personal information page of a graduate application: filled fields outlined in green on the page, the side panel listing each field and where its value came from](docs/screenshots/filled.png)
+<sub>After *Fill selected*: green fields were filled, red ones are left for you. The page has the structure of the NUS graduate application; the applicant is fictional.</sub>
+
 > **Not a job-application tool.** Several other projects share the name "ApplyOnce"; as far as we know they all target job applications (Workday, Greenhouse, LinkedIn and similar). This project is unrelated to them. It is designed around what university applications need: admissions portals such as Slate, education history with GPA and class rank, standardized tests (TOEFL, IELTS, GRE), referees, programme choices, and essay questions with word limits.
 
 > Status: working prototype for graduate admissions. Field recognition is calibrated against the real NUS GDA3 (Slate) application pages; see [Limitations](#limitations).
@@ -26,6 +29,9 @@ The focus is university applications: covering more admissions systems and more 
 ## Features
 
 ### Fill application forms
+
+![Scan preview: the side panel lists each recognized field with the proposed value, its source in the profile and a confidence level, before anything is written to the page](docs/screenshots/scan-preview.png)
+
 - **Scan, preview, fill.** Click *Scan this page* in the side panel. Each field is matched to a profile item with a confidence level; you can edit any value or change the mapping before clicking *Fill selected*.
 - **On-page highlights.** Green: filled. Yellow: low confidence, or needs a manual step (for example picking a school from a suggestion list). Red: needs you (identity numbers, consent boxes, unmatched required fields).
 - **Rules first, AI as fallback.** Rules handle common fields offline and for free; only unrecognized fields go to the AI, which may only pick values that already exist in your profile.
@@ -34,6 +40,9 @@ The focus is university applications: covering more admissions systems and more 
 - **Dependent fields.** If filling a field reveals new questions or changes another dropdown's options (for example a region list that depends on the country), it tells you to scan again.
 
 ### Build your profile from documents
+
+<img src="docs/screenshots/documents.png" width="360" alt="Profile tab after uploading a zip of documents: each file classified as resume, transcript, recommendation letter, test scores or essay, with a summary of the items extracted into the profile">
+
 - **Upload once, fill automatically.** In the Profile tab, click *Upload files to fill your profile* and add a resume, transcripts, test score reports (PDF or screenshot), certificates, recommendation letters or essay drafts. PDF, JPG/PNG, Word (`.docx`), TXT, Markdown and **zip archives** are accepted.
 - **Cross-document extraction.** All files from one upload are read together. Official documents (transcript, score report, passport) win over a resume when they disagree; GPA and class rank can come from a transcript; referee details from a recommendation letter.
 - **Merges into blanks only.** Existing profile values are never overwritten. The same degree from two documents is merged rather than duplicated. You review and click *Save profile*.
@@ -41,6 +50,9 @@ The focus is university applications: covering more admissions systems and more 
 - **Blank template.** Download `ApplyOnce-template.zip` from the Profile tab (also in [`templates/`](templates/)), fill in `profile.md` and `essay-notes.md`, add your documents to the folder, zip it and upload.
 
 ### Draft essay and short-answer questions
+
+![An AI draft for &quot;Describe your research interests&quot;, with the word count, what it was based on, the facts still missing, and quick revision buttons](docs/screenshots/essay-draft.png)
+
 - **Grounded drafts.** For an unfilled text or essay question, *AI suggestion* drafts an answer from your own documents, profile and notes, within the word or character limit stated on the page. Anything the materials do not support becomes a placeholder such as `[add: why this programme]`, and the missing facts are listed below the draft.
 - **Interactive revision.** Edit the draft directly, ask for changes ("more on the internship"), or supply facts ("the programme is MSc Data Science") and the matching placeholders are filled. Quick actions: *More concise*, *More specific*, *More formal*, *More on research*, *Fit the limit*. Every revision is kept as a version you can go back to.
 - **Transcript-aware.** Course names and grades on an uploaded transcript can be used for questions such as "relevant coursework".
@@ -115,6 +127,7 @@ npm run build        # production build to .output/chrome-mv3
 npm run compile      # type check
 npm test             # unit tests (Vitest)
 npm run test:e2e     # build, then end-to-end tests in Chromium with a local mock AI server (Playwright)
+npm run screenshots  # regenerate the README screenshots in docs/screenshots (run npm run build first)
 ```
 
 Live API tests are skipped by default and incur a small cost:

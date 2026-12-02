@@ -616,9 +616,10 @@ export default function FillTab({ onGoto }: { onGoto: (t: TabId) => void }) {
                 {d.suggestion.basis}
               </div>}
             {d.suggestion.missing.length > 0 && (
-              <ul className="list-disc pl-4 text-[11px] text-amber-700 dark:text-amber-300">
+              <ul className="text-[11px] text-amber-700 dark:text-amber-300">
                 {d.suggestion.missing.map((m, i) => (
-                  <li key={i}>
+                  <li key={i} className="flex gap-1.5">
+                    <span aria-hidden>•</span>
                     <button
                       className="text-left hover:underline"
                       title={tr('Click to add this below', '点一下,在下面补充这项')}

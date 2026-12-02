@@ -13,7 +13,8 @@
     "postinstall": "wxt prepare",
     "test": "vitest run",
     "test:e2e": "wxt build && playwright test",
-    "fixtures": "node scripts/serve-fixtures.mjs"
+    "fixtures": "node scripts/serve-fixtures.mjs",
+    "screenshots": "playwright test --config playwright.screenshots.config.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.14.0",
